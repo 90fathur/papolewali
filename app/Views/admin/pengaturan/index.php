@@ -117,6 +117,32 @@
                 <textarea name="ketua_sambutan" class="form-control" rows="3" required><?= esc($settings['ketua_sambutan'] ?? '') ?></textarea>
             </div>
 
+            <!-- PENGATURAN PETA LOKASI GOOGLE MAPS (DINAMIS) -->
+            <div class="p-3 mb-3 border rounded bg-light">
+                <h6 class="fw-bold text-dark mb-2" style="font-size: 11.5px;"><i class="bi bi-geo-alt-fill text-danger me-1"></i> Pengaturan Peta Lokasi (Google Maps Dinamis)</h6>
+                <div class="row g-2 align-items-start">
+                    <div class="col-md-7">
+                        <div class="mb-2">
+                            <label class="form-label mb-1">URL Embed / Kode Iframe Google Maps:</label>
+                            <textarea name="gmaps_embed" id="gmapsEmbedInput" class="form-control form-control-sm" rows="3" placeholder="Tempel URL https://www.google.com/maps/embed?... atau kode <iframe> penuh dari Google Maps" oninput="previewMap(this.value)"><?= esc($settings['gmaps_embed'] ?? '') ?></textarea>
+                            <div class="text-muted mt-1" style="font-size: 10.5px; line-height: 1.4;">
+                                <i class="bi bi-info-circle text-primary"></i> Cara ambil: buka Google Maps → cari lokasi → klik <strong>Bagikan</strong> → tab <strong>Sematkan peta</strong> → salin HTML (<code>&lt;iframe ...&gt;</code>) atau URL <code>src</code>-nya, sistem akan mengekstrak otomatis.
+                            </div>
+                        </div>
+                        <div class="mb-0">
+                            <label class="form-label mb-1">Tautan Tombol "Buka Petunjuk Arah di Google Maps":</label>
+                            <input type="text" name="gmaps_link" class="form-control form-control-sm" value="<?= esc($settings['gmaps_link'] ?? 'https://maps.google.com/?q=Pengadilan+Agama+Polewali') ?>" placeholder="https://maps.app.goo.gl/... atau https://maps.google.com/?q=...">
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <label class="form-label mb-1 d-block">Pratinjau Peta:</label>
+                        <div class="ratio ratio-16x9 border rounded overflow-hidden bg-white shadow-sm">
+                            <iframe id="gmapsPreview" src="<?= esc($settings['gmaps_embed'] ?? '') ?>" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="row g-2 mb-3">
                 <div class="col-md-4">
                     <label class="form-label">Tautan SIPP PA Polewali:</label>
@@ -165,6 +191,21 @@ function previewKetuaFoto(event) {
             }
         };
         reader.readAsDataURL(file);
+    }
+}
+
+function previewMap(value) {
+    const preview = document.getElementById('gmapsPreview');
+    if (!preview) return;
+    let url = (value || '').trim();
+    const match = url.match(/<iframe[^>]+src=["']([^"']+)["']/i);
+    if (match && match[1]) {
+        const textarea = document.createElement('textarea');
+        textarea.innerHTML = match[1];
+        url = textarea.value;
+    }
+    if (url === '' || /^https?:\/\//i.test(url)) {
+        preview.src = url;
     }
 }
 </script>

@@ -75,10 +75,16 @@
             <div class="card border-0 shadow-sm p-4 h-100" style="border-radius: 12px;">
                 <h5 class="fw-bold text-dark mb-3"><i class="bi bi-map-fill text-warning me-2"></i> Peta Lokasi Google Maps</h5>
                 <div class="ratio ratio-16x9 rounded overflow-hidden border shadow-sm mb-3">
-                    <iframe src="<?= esc($settings['gmaps_embed']) ?>" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    <?php if (!empty($settings['gmaps_embed'])): ?>
+                        <iframe src="<?= esc($settings['gmaps_embed']) ?>" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <?php else: ?>
+                        <div class="d-flex align-items-center justify-content-center bg-light text-muted small">
+                            <span><i class="bi bi-map me-1"></i> Peta lokasi belum diatur di Panel Admin.</span>
+                        </div>
+                    <?php endif; ?>
                 </div>
                 <div class="text-center mt-2">
-                    <a href="https://maps.google.com/?q=Pengadilan+Agama+Polewali" target="_blank" class="btn btn-outline-success btn-sm">
+                    <a href="<?= esc(!empty($settings['gmaps_link']) ? $settings['gmaps_link'] : 'https://maps.google.com/?q=Pengadilan+Agama+Polewali') ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline-success btn-sm">
                         <i class="bi bi-box-arrow-up-right me-1"></i> Buka Petunjuk Arah di Google Maps
                     </a>
                 </div>
