@@ -1,0 +1,172 @@
+<?= $this->extend('layouts/admin') ?>
+
+<?= $this->section('content') ?>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h5 class="fw-bold mb-0 text-dark" style="font-size: 13.5px;"><i class="bi bi-sliders text-success me-1"></i> Pengaturan Identitas Website</h5>
+        <small class="text-muted" style="font-size: 11px;">Konfigurasi identitas peradilan, alamat, running text, kontak, dan tautan aplikasi</small>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <span>Pengaturan Instansi & Kontak</span>
+    </div>
+    <div class="card-body">
+        <form action="<?= base_url('admin/pengaturan/update') ?>" method="post" enctype="multipart/form-data">
+            <?= csrf_field() ?>
+
+            <!-- PENGATURAN LOGO RESMI SATKER (DINAMIS) -->
+            <div class="p-3 mb-3 border rounded bg-light">
+                <div class="row align-items-center g-3">
+                    <div class="col-auto text-center">
+                        <label class="form-label d-block fw-bold text-dark mb-1" style="font-size: 11px;">Logo Aktif Saat Ini:</label>
+                        <div class="p-2 border rounded shadow-sm d-inline-flex justify-content-center align-items-center" style="width: 90px; height: 90px; background-color: #056e4f !important;">
+                            <?php 
+                            $currentLogo = !empty($settings['site_logo']) ? $settings['site_logo'] : 'uploads/settings/logo.png';
+                            ?>
+                            <img id="logoPreview" src="<?= base_url(esc($currentLogo)) ?>" alt="Logo Saat Ini" style="max-height: 75px; max-width: 75px; object-fit: contain;">
+                        </div>
+                    </div>
+                    <div class="col">
+                        <label class="form-label fw-bold text-dark mb-1" style="font-size: 11.5px;"><i class="bi bi-image text-success me-1"></i> Unggah / Ganti Logo Website (Dinamis):</label>
+                        <input type="file" name="site_logo_file" id="siteLogoInput" class="form-control form-control-sm mb-1" accept="image/png, image/jpeg, image/webp, image/svg+xml" onchange="previewLogo(event)">
+                        <div class="text-muted" style="font-size: 10.5px; line-height: 1.4;">
+                            <i class="bi bi-info-circle text-primary"></i> <strong>Ketentuan Logo:</strong> Format disarankan <code>PNG Transparan</code> atau <code>JPG</code>, rasio proporsional lambang Mahkamah Agung RI / PA Polewali, maksimal ukuran <strong>2 MB</strong>. Logo yang diunggah akan otomatis tampil dinamis di header utama website, footer, login panel, dan favicon browser.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-2 mb-2">
+                <div class="col-md-6">
+                    <label class="form-label">Nama Satuan Kerja:</label>
+                    <input type="text" name="site_title" class="form-control" value="<?= esc($settings['site_title'] ?? '') ?>" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Semboyan / Tagline:</label>
+                    <input type="text" name="site_tagline" class="form-control" value="<?= esc($settings['site_tagline'] ?? '') ?>" required>
+                </div>
+            </div>
+
+            <div class="row g-2 mb-2">
+                <div class="col-md-4">
+                    <label class="form-label">Jalan:</label>
+                    <input type="text" name="alamat_jalan" class="form-control" value="<?= esc($settings['alamat_jalan'] ?? '') ?>" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Kelurahan / Desa:</label>
+                    <input type="text" name="alamat_kelurahan" class="form-control" value="<?= esc($settings['alamat_kelurahan'] ?? '') ?>" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Kecamatan:</label>
+                    <input type="text" name="alamat_kecamatan" class="form-control" value="<?= esc($settings['alamat_kecamatan'] ?? '') ?>" required>
+                </div>
+            </div>
+
+            <div class="row g-2 mb-2">
+                <div class="col-md-4">
+                    <label class="form-label">Nomor Telepon Kantor:</label>
+                    <input type="text" name="telepon" class="form-control" value="<?= esc($settings['telepon'] ?? '') ?>" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">WhatsApp Pelayanan PTSP:</label>
+                    <input type="text" name="whatsapp_ptsp" class="form-control" value="<?= esc($settings['whatsapp_ptsp'] ?? '') ?>" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Email Resmi Kantor:</label>
+                    <input type="email" name="email" class="form-control" value="<?= esc($settings['email'] ?? '') ?>" required>
+                </div>
+            </div>
+
+            <div class="mb-2">
+                <label class="form-label">Jam Pelayanan PTSP:</label>
+                <input type="text" name="jam_pelayanan" class="form-control" value="<?= esc($settings['jam_pelayanan'] ?? '') ?>" required>
+            </div>
+
+            <div class="mb-2">
+                <label class="form-label">Running Text / Ticker Pengumuman Depan:</label>
+                <input type="text" name="running_text" class="form-control" value="<?= esc($settings['running_text'] ?? '') ?>" required>
+            </div>
+
+            <div class="row g-2 mb-2">
+                <div class="col-md-6">
+                    <label class="form-label">Nama Ketua Pengadilan:</label>
+                    <input type="text" name="ketua_nama" class="form-control" value="<?= esc($settings['ketua_nama'] ?? '') ?>" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">NIP Ketua Pengadilan:</label>
+                    <input type="text" name="ketua_nip" class="form-control" value="<?= esc($settings['ketua_nip'] ?? '') ?>" required>
+                </div>
+            </div>
+
+            <div class="row g-2 mb-2 align-items-center p-2 border rounded bg-white">
+                <div class="col-auto">
+                    <?php $kf = !empty($settings['ketua_foto']) ? $settings['ketua_foto'] : 'uploads/settings/ketua.jpg'; ?>
+                    <img id="ketuaFotoPreview" src="<?= base_url(esc($kf)) ?>" alt="Foto Ketua" style="width: 50px; height: 50px; object-fit: cover; object-position: top center; border-radius: 50%; border: 2px solid #056e4f;">
+                </div>
+                <div class="col">
+                    <label class="form-label mb-1" style="font-size: 11px;">Ganti Foto Resmi Ketua Pengadilan:</label>
+                    <input type="file" name="ketua_foto_file" class="form-control form-control-sm" accept="image/png, image/jpeg, image/webp" onchange="previewKetuaFoto(event)">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Kata Sambutan Ketua Pengadilan:</label>
+                <textarea name="ketua_sambutan" class="form-control" rows="3" required><?= esc($settings['ketua_sambutan'] ?? '') ?></textarea>
+            </div>
+
+            <div class="row g-2 mb-3">
+                <div class="col-md-4">
+                    <label class="form-label">Tautan SIPP PA Polewali:</label>
+                    <input type="text" name="link_sipp" class="form-control" value="<?= esc($settings['link_sipp'] ?? '') ?>">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Tautan e-Court MA RI:</label>
+                    <input type="text" name="link_ecourt" class="form-control" value="<?= esc($settings['link_ecourt'] ?? '') ?>">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Tautan Direktori Putusan MA:</label>
+                    <input type="text" name="link_putusan" class="form-control" value="<?= esc($settings['link_putusan'] ?? '') ?>">
+                </div>
+            </div>
+
+            <div class="text-end">
+                <button type="submit" class="btn btn-success fw-bold px-4"><i class="bi bi-save me-1"></i> Simpan Pengaturan & Logo</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function previewLogo(event) {
+    const file = event.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const preview = document.getElementById('logoPreview');
+            if (preview) {
+                preview.src = e.target.result;
+            }
+        };
+        reader.readAsDataURL(file);
+    }
+}
+
+function previewKetuaFoto(event) {
+    const file = event.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const preview = document.getElementById('ketuaFotoPreview');
+            if (preview) {
+                preview.src = e.target.result;
+            }
+        };
+        reader.readAsDataURL(file);
+    }
+}
+</script>
+
+<?= $this->endSection() ?>
