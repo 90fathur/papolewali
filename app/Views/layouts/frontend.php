@@ -584,7 +584,15 @@
                         Lembaga peradilan tingkat pertama di bawah Mahkamah Agung RI yang bertugas menyelenggarakan penegakan hukum dan keadilan bagi masyarakat pencari keadilan di wilayah Kabupaten Polewali Mandar.
                     </p>
                     <div class="mt-3 small">
-                        <p class="mb-1"><i class="bi bi-geo-alt-fill text-warning me-2"></i> <?= esc($settings['alamat_jalan'] ?? 'Jl. H. Andi Depu No. 120') ?>, Kel. <?= esc($settings['alamat_kelurahan'] ?? 'Takatidung') ?>, Kec. Polewali, Kab. Polewali Mandar, Sulawesi Barat <?= esc($settings['kodepos'] ?? '91311') ?></p>
+                        <?php
+                            $kec = trim($settings['alamat_kecamatan'] ?? 'Kecamatan Polewali');
+                            $kab = trim($settings['alamat_kabupaten'] ?? 'Kabupaten Polewali Mandar');
+                            $prov = trim($settings['alamat_provinsi'] ?? 'Sulawesi Barat');
+                            $kodepos = trim($settings['kodepos'] ?? '91311');
+                            $kecLabel = stripos($kec, 'kec') === 0 ? $kec : 'Kec. ' . $kec;
+                            $kabLabel = stripos($kab, 'kab') === 0 || stripos($kab, 'kota') === 0 ? $kab : 'Kab. ' . $kab;
+                        ?>
+                        <p class="mb-1"><i class="bi bi-geo-alt-fill text-warning me-2"></i> <?= esc($settings['alamat_jalan'] ?? 'Jl. H. Andi Depu No. 120') ?>, Kel. <?= esc($settings['alamat_kelurahan'] ?? 'Takatidung') ?>, <?= esc($kecLabel) ?>, <?= esc($kabLabel) ?>, <?= esc($prov) ?> <?= esc($kodepos) ?></p>
                         <p class="mb-1"><i class="bi bi-telephone-fill text-warning me-2"></i> <?= esc($settings['telepon'] ?? '(0428) 21105') ?></p>
                         <p class="mb-1"><i class="bi bi-whatsapp text-success me-2"></i> <?= esc($settings['whatsapp_ptsp'] ?? '08114621105') ?> (WhatsApp PTSP)</p>
                         <p class="mb-0"><i class="bi bi-envelope-fill text-warning me-2"></i> <?= esc($settings['email'] ?? 'pa.polewali@gmail.com') ?></p>

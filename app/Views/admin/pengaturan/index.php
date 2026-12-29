@@ -14,7 +14,7 @@
         <span>Pengaturan Instansi & Kontak</span>
     </div>
     <div class="card-body">
-        <form action="<?= base_url('admin/pengaturan/update') ?>" method="post" enctype="multipart/form-data">
+        <form id="pengaturanForm" action="<?= base_url('admin/pengaturan/update') ?>" method="post" enctype="multipart/form-data" onsubmit="return cleanMapBeforeSubmit()">
             <?= csrf_field() ?>
 
             <!-- PENGATURAN LOGO RESMI SATKER (DINAMIS) -->
@@ -50,18 +50,36 @@
                 </div>
             </div>
 
-            <div class="row g-2 mb-2">
-                <div class="col-md-4">
-                    <label class="form-label">Jalan:</label>
-                    <input type="text" name="alamat_jalan" class="form-control" value="<?= esc($settings['alamat_jalan'] ?? '') ?>" required>
+            <!-- PENGATURAN ALAMAT KANTOR LENGKAP (DINAMIS) -->
+            <div class="p-3 mb-2 border rounded bg-light">
+                <h6 class="fw-bold text-dark mb-2" style="font-size: 11.5px;"><i class="bi bi-building text-success me-1"></i> Alamat Lengkap Kantor</h6>
+                <div class="row g-2 mb-2">
+                    <div class="col-md-4">
+                        <label class="form-label mb-1">Jalan / Nomor Gedung:</label>
+                        <input type="text" name="alamat_jalan" class="form-control form-control-sm" value="<?= esc($settings['alamat_jalan'] ?? '') ?>" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label mb-1">Kelurahan / Desa:</label>
+                        <input type="text" name="alamat_kelurahan" class="form-control form-control-sm" value="<?= esc($settings['alamat_kelurahan'] ?? '') ?>" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label mb-1">Kecamatan:</label>
+                        <input type="text" name="alamat_kecamatan" class="form-control form-control-sm" value="<?= esc($settings['alamat_kecamatan'] ?? '') ?>" required>
+                    </div>
                 </div>
-                <div class="col-md-4">
-                    <label class="form-label">Kelurahan / Desa:</label>
-                    <input type="text" name="alamat_kelurahan" class="form-control" value="<?= esc($settings['alamat_kelurahan'] ?? '') ?>" required>
-                </div>
-                <div class="col-md-4">
-                    <label class="form-label">Kecamatan:</label>
-                    <input type="text" name="alamat_kecamatan" class="form-control" value="<?= esc($settings['alamat_kecamatan'] ?? '') ?>" required>
+                <div class="row g-2">
+                    <div class="col-md-5">
+                        <label class="form-label mb-1">Kabupaten / Kota:</label>
+                        <input type="text" name="alamat_kabupaten" class="form-control form-control-sm" value="<?= esc($settings['alamat_kabupaten'] ?? '') ?>" placeholder="Contoh: Kabupaten Polewali Mandar" required>
+                    </div>
+                    <div class="col-md-5">
+                        <label class="form-label mb-1">Provinsi:</label>
+                        <input type="text" name="alamat_provinsi" class="form-control form-control-sm" value="<?= esc($settings['alamat_provinsi'] ?? '') ?>" placeholder="Contoh: Sulawesi Barat" required>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label mb-1">Kode Pos:</label>
+                        <input type="text" name="kodepos" class="form-control form-control-sm" value="<?= esc($settings['kodepos'] ?? '') ?>" placeholder="91311" required>
+                    </div>
                 </div>
             </div>
 
@@ -125,8 +143,9 @@
                         <div class="mb-2">
                             <label class="form-label mb-1">URL Embed / Kode Iframe Google Maps:</label>
                             <textarea name="gmaps_embed" id="gmapsEmbedInput" class="form-control form-control-sm" rows="3" placeholder="Tempel URL https://www.google.com/maps/embed?... atau kode <iframe> penuh dari Google Maps" oninput="previewMap(this.value)"><?= esc($settings['gmaps_embed'] ?? '') ?></textarea>
+                            <div id="gmapsWarning" class="text-danger mt-1 d-none" style="font-size: 10.5px;"></div>
                             <div class="text-muted mt-1" style="font-size: 10.5px; line-height: 1.4;">
-                                <i class="bi bi-info-circle text-primary"></i> Cara ambil: buka Google Maps → cari lokasi → klik <strong>Bagikan</strong> → tab <strong>Sematkan peta</strong> → salin HTML (<code>&lt;iframe ...&gt;</code>) atau URL <code>src</code>-nya, sistem akan mengekstrak otomatis.
+                                <i class="bi bi-info-circle text-primary"></i> Cara ambil: buka Google Maps → cari lokasi → klik <strong>Bagikan</strong> → tab <strong>Sematkan peta</strong> → salin HTML (<code>&lt;iframe ...&gt;</code>) atau URL <code>src</code>-nya. Sistem otomatis mengambil URL-nya sebelum disimpan (aman dari blokir server).
                             </div>
                         </div>
                         <div class="mb-0">
@@ -194,19 +213,54 @@ function previewKetuaFoto(event) {
     }
 }
 
-function previewMap(value) {
-    const preview = document.getElementById('gmapsPreview');
-    if (!preview) return;
+function extractMapUrl(value) {
     let url = (value || '').trim();
     const match = url.match(/<iframe[^>]+src=["']([^"']+)["']/i);
     if (match && match[1]) {
         const textarea = document.createElement('textarea');
         textarea.innerHTML = match[1];
-        url = textarea.value;
+        url = textarea.value.trim();
     }
+    return url;
+}
+
+function previewMap(value) {
+    const preview = document.getElementById('gmapsPreview');
+    const warning = document.getElementById('gmapsWarning');
+    const input = document.getElementById('gmapsEmbedInput');
+    if (!preview) return;
+
+    const url = extractMapUrl(value);
+    if (input && /<iframe/i.test(value) && /^https?:\/\//i.test(url)) {
+        input.value = url;
+    }
+
+    if (warning) {
+        if (url !== '' && !/^https?:\/\//i.test(url)) {
+            warning.textContent = 'URL tidak valid. Harus diawali https://www.google.com/maps/embed?... atau kode <iframe> dari Google Maps.';
+            warning.classList.remove('d-none');
+        } else if (url !== '' && !/\/maps\/embed|output=embed/i.test(url)) {
+            warning.textContent = 'Perhatian: tautan ini bukan URL Embed Google Maps. Gunakan menu Bagikan → Sematkan peta agar tampil di kotak peta.';
+            warning.classList.remove('d-none');
+        } else {
+            warning.classList.add('d-none');
+        }
+    }
+
     if (url === '' || /^https?:\/\//i.test(url)) {
         preview.src = url;
     }
+}
+
+function cleanMapBeforeSubmit() {
+    const input = document.getElementById('gmapsEmbedInput');
+    if (input) {
+        const url = extractMapUrl(input.value);
+        if (url === '' || /^https?:\/\//i.test(url)) {
+            input.value = url;
+        }
+    }
+    return true;
 }
 </script>
 

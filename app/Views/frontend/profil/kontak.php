@@ -24,7 +24,7 @@
                 <ul class="list-group list-group-flush mb-4 small">
                     <li class="list-group-item d-flex justify-content-between px-0">
                         <span class="text-muted">Nama Instansi:</span>
-                        <strong class="text-end">Pengadilan Agama Polewali Kelas I B</strong>
+                        <strong class="text-end"><?= esc($settings['site_title'] ?? 'Pengadilan Agama Polewali Kelas I B') ?></strong>
                     </li>
                     <li class="list-group-item d-flex justify-content-between px-0">
                         <span class="text-muted">Jalan:</span>
