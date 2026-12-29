@@ -30,6 +30,30 @@ $resolvePegawaiFoto = static function (array $p) use ($settings): string {
 };
 ?>
 
+<style>
+    .foto-zoomable {
+        cursor: zoom-in;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .foto-zoomable:hover {
+        transform: scale(1.08);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2) !important;
+    }
+    .modal-zoom-foto .modal-content {
+        background: rgba(15, 23, 42, 0.94);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 14px;
+        backdrop-filter: blur(6px);
+    }
+    .modal-zoom-foto img {
+        max-height: 72vh;
+        width: auto;
+        max-width: 100%;
+        object-fit: contain;
+        border-radius: 10px;
+    }
+</style>
+
 <div class="container py-5">
     <!-- Pimpinan -->
     <div class="mb-5">
@@ -41,7 +65,14 @@ $resolvePegawaiFoto = static function (array $p) use ($settings): string {
                     <div class="card border-0 shadow-sm p-4 h-100" style="border-radius: 12px;">
                         <div class="d-flex align-items-center gap-3">
                             <?php if ($fotoUrl !== ''): ?>
-                                <img src="<?= esc($fotoUrl) ?>" alt="<?= esc($p['nama']) ?>" class="rounded-circle shadow-sm flex-shrink-0" style="width: 75px; height: 75px; object-fit: cover; object-position: top center; border: 3px solid #ff9900;">
+                                <img src="<?= esc($fotoUrl) ?>"
+                                     alt="<?= esc($p['nama']) ?>"
+                                     title="Klik untuk memperbesar foto"
+                                     class="rounded-circle shadow-sm flex-shrink-0 foto-zoomable"
+                                     data-foto-src="<?= esc($fotoUrl, 'attr') ?>"
+                                     data-foto-nama="<?= esc($p['nama'], 'attr') ?>"
+                                     data-foto-jabatan="<?= esc($p['jabatan'], 'attr') ?>"
+                                     style="width: 75px; height: 75px; object-fit: cover; object-position: top center; border: 3px solid #ff9900;">
                             <?php else: ?>
                                 <div class="rounded-circle bg-success text-white p-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 75px; height: 75px; font-size: 30px;">
                                     <i class="bi bi-person-fill"></i>
@@ -75,7 +106,14 @@ $resolvePegawaiFoto = static function (array $p) use ($settings): string {
                     <div class="card border-0 shadow-sm p-4 h-100" style="border-radius: 12px;">
                         <div class="d-flex align-items-center gap-3">
                             <?php if ($fotoUrl !== ''): ?>
-                                <img src="<?= esc($fotoUrl) ?>" alt="<?= esc($p['nama']) ?>" class="rounded-circle shadow-sm flex-shrink-0" style="width: 68px; height: 68px; object-fit: cover; object-position: top center; border: 2px solid #0d6efd;">
+                                <img src="<?= esc($fotoUrl) ?>"
+                                     alt="<?= esc($p['nama']) ?>"
+                                     title="Klik untuk memperbesar foto"
+                                     class="rounded-circle shadow-sm flex-shrink-0 foto-zoomable"
+                                     data-foto-src="<?= esc($fotoUrl, 'attr') ?>"
+                                     data-foto-nama="<?= esc($p['nama'], 'attr') ?>"
+                                     data-foto-jabatan="<?= esc($p['jabatan'], 'attr') ?>"
+                                     style="width: 68px; height: 68px; object-fit: cover; object-position: top center; border: 2px solid #0d6efd;">
                             <?php else: ?>
                                 <div class="rounded-circle bg-primary text-white p-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 68px; height: 68px; font-size: 24px;">
                                     <i class="bi bi-person-badge"></i>
@@ -107,7 +145,14 @@ $resolvePegawaiFoto = static function (array $p) use ($settings): string {
                     <?php $fotoUrl = $resolvePegawaiFoto($p); ?>
                     <div class="list-group-item p-3 d-flex align-items-center gap-3">
                         <?php if ($fotoUrl !== ''): ?>
-                            <img src="<?= esc($fotoUrl) ?>" alt="<?= esc($p['nama']) ?>" class="rounded-circle shadow-sm flex-shrink-0" style="width: 52px; height: 52px; object-fit: cover; object-position: top center; border: 2px solid #6c757d;">
+                            <img src="<?= esc($fotoUrl) ?>"
+                                 alt="<?= esc($p['nama']) ?>"
+                                 title="Klik untuk memperbesar foto"
+                                 class="rounded-circle shadow-sm flex-shrink-0 foto-zoomable"
+                                 data-foto-src="<?= esc($fotoUrl, 'attr') ?>"
+                                 data-foto-nama="<?= esc($p['nama'], 'attr') ?>"
+                                 data-foto-jabatan="<?= esc($p['jabatan'], 'attr') ?>"
+                                 style="width: 52px; height: 52px; object-fit: cover; object-position: top center; border: 2px solid #6c757d;">
                         <?php else: ?>
                             <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center flex-shrink-0" style="width: 52px; height: 52px; font-size: 20px;">
                                 <i class="bi bi-person-fill"></i>
@@ -130,7 +175,14 @@ $resolvePegawaiFoto = static function (array $p) use ($settings): string {
                     <?php $fotoUrl = $resolvePegawaiFoto($p); ?>
                     <div class="list-group-item p-3 d-flex align-items-center gap-3">
                         <?php if ($fotoUrl !== ''): ?>
-                            <img src="<?= esc($fotoUrl) ?>" alt="<?= esc($p['nama']) ?>" class="rounded-circle shadow-sm flex-shrink-0" style="width: 52px; height: 52px; object-fit: cover; object-position: top center; border: 2px solid #f59e0b;">
+                            <img src="<?= esc($fotoUrl) ?>"
+                                 alt="<?= esc($p['nama']) ?>"
+                                 title="Klik untuk memperbesar foto"
+                                 class="rounded-circle shadow-sm flex-shrink-0 foto-zoomable"
+                                 data-foto-src="<?= esc($fotoUrl, 'attr') ?>"
+                                 data-foto-nama="<?= esc($p['nama'], 'attr') ?>"
+                                 data-foto-jabatan="<?= esc($p['jabatan'], 'attr') ?>"
+                                 style="width: 52px; height: 52px; object-fit: cover; object-position: top center; border: 2px solid #f59e0b;">
                         <?php else: ?>
                             <div class="rounded-circle bg-warning text-dark d-flex align-items-center justify-content-center flex-shrink-0" style="width: 52px; height: 52px; font-size: 20px;">
                                 <i class="bi bi-person-fill"></i>
@@ -147,4 +199,41 @@ $resolvePegawaiFoto = static function (array $p) use ($settings): string {
         </div>
     </div>
 </div>
+
+<!-- Modal Zoom Foto Aparatur -->
+<div class="modal fade modal-zoom-foto" id="modalZoomFoto" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content text-white position-relative p-3">
+            <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Tutup" style="z-index: 2;"></button>
+            <div class="text-center pt-2">
+                <img id="zoomFotoImg" src="" alt="Foto Aparatur" class="shadow">
+                <div class="mt-3">
+                    <h5 id="zoomFotoNama" class="fw-bold mb-1"></h5>
+                    <span id="zoomFotoJabatan" class="badge bg-warning text-dark"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const modalEl = document.getElementById('modalZoomFoto');
+    if (!modalEl || typeof bootstrap === 'undefined') return;
+    const zoomModal = new bootstrap.Modal(modalEl);
+    const imgEl = document.getElementById('zoomFotoImg');
+    const namaEl = document.getElementById('zoomFotoNama');
+    const jabatanEl = document.getElementById('zoomFotoJabatan');
+
+    document.querySelectorAll('.foto-zoomable').forEach(function (el) {
+        el.addEventListener('click', function () {
+            imgEl.src = this.dataset.fotoSrc || this.src;
+            imgEl.alt = this.dataset.fotoNama || this.alt || 'Foto Aparatur';
+            namaEl.textContent = this.dataset.fotoNama || this.alt || '';
+            jabatanEl.textContent = this.dataset.fotoJabatan || '';
+            zoomModal.show();
+        });
+    });
+});
+</script>
 <?= $this->endSection() ?>

@@ -138,7 +138,13 @@
                                 $ketuaFoto = !empty($settings['ketua_foto']) ? $settings['ketua_foto'] : 'uploads/settings/ketua.jpg';
                                 ?>
                                 <?php if (file_exists(FCPATH . $ketuaFoto)): ?>
-                                    <img src="<?= base_url(esc($ketuaFoto)) ?>" alt="<?= esc($settings['ketua_nama'] ?? 'Akbar Ali, S.H.I.') ?>" style="width: 100%; height: 100%; object-fit: cover; object-position: top center;">
+                                    <img src="<?= base_url(esc($ketuaFoto)) ?>"
+                                         alt="<?= esc($settings['ketua_nama'] ?? 'Akbar Ali, S.H.I.') ?>"
+                                         title="Klik untuk memperbesar foto"
+                                         role="button"
+                                         data-bs-toggle="modal"
+                                         data-bs-target="#modalZoomKetua"
+                                         style="width: 100%; height: 100%; object-fit: cover; object-position: top center; cursor: zoom-in;">
                                 <?php else: ?>
                                     <i class="bi bi-person-fill text-secondary display-1"></i>
                                 <?php endif; ?>
@@ -147,6 +153,22 @@
                                 <i class="bi bi-patch-check-fill text-warning"></i>
                             </span>
                         </div>
+                        <?php if (file_exists(FCPATH . $ketuaFoto)): ?>
+                            <div class="modal fade" id="modalZoomKetua" tabindex="-1" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered modal-lg">
+                                    <div class="modal-content text-white position-relative p-3" style="background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px; backdrop-filter: blur(6px);">
+                                        <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Tutup" style="z-index: 2;"></button>
+                                        <div class="text-center pt-2">
+                                            <img src="<?= base_url(esc($ketuaFoto)) ?>" alt="<?= esc($settings['ketua_nama'] ?? 'Akbar Ali, S.H.I.') ?>" class="shadow" style="max-height: 72vh; width: auto; max-width: 100%; object-fit: contain; border-radius: 10px;">
+                                            <div class="mt-3">
+                                                <h5 class="fw-bold mb-1"><?= esc($settings['ketua_nama'] ?? 'Akbar Ali, S.H.I.') ?></h5>
+                                                <span class="badge bg-warning text-dark">Ketua Pengadilan Agama Polewali Kelas I B</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        <?php endif; ?>
                         <h5 class="fw-bold text-dark mb-1 font-serif"><?= esc($settings['ketua_nama'] ?? 'Akbar Ali, S.H.I.') ?></h5>
                         <p class="text-success small fw-semibold mb-3">Ketua Pengadilan Agama Polewali Kelas I B</p>
                         

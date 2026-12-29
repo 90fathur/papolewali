@@ -50,7 +50,14 @@
                         <tr>
                             <td class="text-center">
                                 <?php if ($hasFoto): ?>
-                                    <img src="<?= esc($fotoUrl) ?>" alt="<?= esc($p['nama']) ?>" class="rounded-circle border" style="width: 34px; height: 34px; object-fit: cover; object-position: top center;">
+                                    <img src="<?= esc($fotoUrl) ?>"
+                                         alt="<?= esc($p['nama']) ?>"
+                                         title="Klik untuk memperbesar foto"
+                                         class="rounded-circle border foto-admin-zoom"
+                                         data-foto-src="<?= esc($fotoUrl, 'attr') ?>"
+                                         data-foto-nama="<?= esc($p['nama'], 'attr') ?>"
+                                         data-foto-jabatan="<?= esc($p['jabatan'] ?? '', 'attr') ?>"
+                                         style="width: 34px; height: 34px; object-fit: cover; object-position: top center; cursor: zoom-in;">
                                 <?php else: ?>
                                     <span class="rounded-circle bg-light border text-secondary d-inline-flex align-items-center justify-content-center" style="width: 34px; height: 34px; font-size: 14px;">
                                         <i class="bi bi-person-fill"></i>
@@ -252,6 +259,22 @@
     </div>
 </div>
 
+<!-- Modal Zoom Foto Aparatur (Admin) -->
+<div class="modal fade" id="modalZoomFotoAdmin" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content text-white position-relative p-3" style="background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px;">
+            <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Tutup" style="z-index: 2;"></button>
+            <div class="text-center pt-2">
+                <img id="zoomFotoAdminImg" src="" alt="Foto Aparatur" class="shadow" style="max-height: 72vh; width: auto; max-width: 100%; object-fit: contain; border-radius: 8px;">
+                <div class="mt-2">
+                    <div id="zoomFotoAdminNama" class="fw-bold" style="font-size: 14px;"></div>
+                    <span id="zoomFotoAdminJabatan" class="badge bg-warning text-dark mt-1"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
 function previewPegawaiFoto(input, imgId, iconId) {
     const img = document.getElementById(imgId);
@@ -311,6 +334,19 @@ document.addEventListener('DOMContentLoaded', function () {
             editModal.show();
         });
     });
+
+    const zoomModalEl = document.getElementById('modalZoomFotoAdmin');
+    if (zoomModalEl) {
+        const zoomModal = new bootstrap.Modal(zoomModalEl);
+        document.querySelectorAll('.foto-admin-zoom').forEach(function (el) {
+            el.addEventListener('click', function () {
+                document.getElementById('zoomFotoAdminImg').src = this.dataset.fotoSrc || this.src;
+                document.getElementById('zoomFotoAdminNama').textContent = this.dataset.fotoNama || '';
+                document.getElementById('zoomFotoAdminJabatan').textContent = this.dataset.fotoJabatan || '';
+                zoomModal.show();
+            });
+        });
+    }
 });
 </script>
 
