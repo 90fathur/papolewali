@@ -287,6 +287,11 @@
                 </a>
             </li>
             <li>
+                <a href="<?= base_url('admin/statistik-perkara') ?>" class="admin-nav-link <?= ($activeAdmin ?? '') === 'statistik' ? 'active' : '' ?>">
+                    <i class="bi bi-bar-chart-line"></i> Statistik Perkara
+                </a>
+            </li>
+            <li>
                 <a href="<?= base_url('admin/slider') ?>" class="admin-nav-link <?= ($activeAdmin ?? '') === 'slider' ? 'active' : '' ?>">
                     <i class="bi bi-images"></i> Banner Slider Digital
                 </a>

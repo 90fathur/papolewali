@@ -443,16 +443,24 @@
 </section>
 
 <!-- 4. STATISTIK PERKARA BULANAN (GRAFIK INTERAKTIF - SK DIRJEN BADILAG KRITERIA 2.3) -->
+<?php
+    $statRows = $statistikPerkara ?? [];
+    $statTahun = (int) ($statistikTahun ?? date('Y'));
+    $statRingkas = $statistikRingkasan ?? [
+        'total_masuk' => 0, 'total_putus' => 0, 'sisa_akhir' => 0,
+        'rasio_total' => 0.0, 'rentang_bulan' => '-',
+    ];
+?>
 <section class="py-5 bg-white border-top border-bottom">
     <div class="container">
         <div class="row align-items-center mb-4">
             <div class="col-md-8">
-                <h3 class="section-title text-success font-serif">Statistik Keadaan Perkara Tahun <?= date('Y') ?></h3>
+                <h3 class="section-title text-success font-serif">Statistik Keadaan Perkara Tahun <?= $statTahun ?></h3>
                 <p class="text-muted small mb-0">Rekapitulasi sisa perkara bulan lalu, perkara masuk, perkara putus, dan sisa perkara saat ini di PA Polewali.</p>
             </div>
             <div class="col-md-4 text-md-end mt-3 mt-md-0">
                 <span class="badge bg-success py-2 px-3 fs-6">
-                    <i class="bi bi-check2-circle me-1"></i> Rasio Penyelesaian: 98.60%
+                    <i class="bi bi-check2-circle me-1"></i> Rasio Penyelesaian: <?= number_format((float) $statRingkas['rasio_total'], 2) ?>%
                 </span>
             </div>
         </div>
@@ -468,22 +476,22 @@
                     <div class="col-6">
                         <div class="p-3 bg-success bg-opacity-10 rounded border border-success border-opacity-25 text-center">
                             <span class="text-success small fw-bold d-block text-uppercase">Perkara Masuk</span>
-                            <h3 class="fw-bold text-success mt-1 mb-0">918</h3>
-                            <small class="text-muted" style="font-size: 0.72rem;">Jan - Okt <?= date('Y') ?></small>
+                            <h3 class="fw-bold text-success mt-1 mb-0"><?= number_format((int) $statRingkas['total_masuk']) ?></h3>
+                            <small class="text-muted" style="font-size: 0.72rem;"><?= esc($statRingkas['rentang_bulan']) ?> <?= $statTahun ?></small>
                         </div>
                     </div>
                     <div class="col-6">
                         <div class="p-3 bg-primary bg-opacity-10 rounded border border-primary border-opacity-25 text-center">
                             <span class="text-primary small fw-bold d-block text-uppercase">Perkara Putus</span>
-                            <h3 class="fw-bold text-primary mt-1 mb-0">906</h3>
-                            <small class="text-muted" style="font-size: 0.72rem;">Jan - Okt <?= date('Y') ?></small>
+                            <h3 class="fw-bold text-primary mt-1 mb-0"><?= number_format((int) $statRingkas['total_putus']) ?></h3>
+                            <small class="text-muted" style="font-size: 0.72rem;"><?= esc($statRingkas['rentang_bulan']) ?> <?= $statTahun ?></small>
                         </div>
                     </div>
                     <div class="col-6">
                         <div class="p-3 bg-warning bg-opacity-10 rounded border border-warning border-opacity-25 text-center">
                             <span class="text-warning-emphasis small fw-bold d-block text-uppercase">Sisa Perkara</span>
-                            <h3 class="fw-bold text-dark mt-1 mb-0">54</h3>
-                            <small class="text-muted" style="font-size: 0.72rem;">Bulan Berjalan</small>
+                            <h3 class="fw-bold text-dark mt-1 mb-0"><?= number_format((int) $statRingkas['sisa_akhir']) ?></h3>
+                            <small class="text-muted" style="font-size: 0.72rem;">Bulan Terakhir</small>
                         </div>
                     </div>
                     <div class="col-6">
@@ -672,29 +680,34 @@
 
 <?= $this->section('scripts') ?>
 <script>
-    // 1. Chart Statistik Perkara (Chart.js)
+    // 1. Chart Statistik Perkara (Chart.js — Dinamis dari Database)
     const ctx = document.getElementById('perkaraChart');
     if (ctx) {
+        const statLabels = <?= json_encode(array_map(static fn ($r) => mb_substr((string) ($r['bulan'] ?? ''), 0, 3), $statRows)) ?>;
+        const statMasuk  = <?= json_encode(array_map(static fn ($r) => (int) ($r['masuk'] ?? 0), $statRows)) ?>;
+        const statPutus  = <?= json_encode(array_map(static fn ($r) => (int) ($r['putus'] ?? 0), $statRows)) ?>;
+        const statSisa   = <?= json_encode(array_map(static fn ($r) => (int) ($r['sisa_sekarang'] ?? 0), $statRows)) ?>;
+
         new Chart(ctx, {
             type: 'bar',
             data: {
-                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt'],
+                labels: statLabels,
                 datasets: [
                     {
                         label: 'Perkara Masuk',
-                        data: [85, 90, 110, 76, 88, 95, 104, 92, 87, 94],
+                        data: statMasuk,
                         backgroundColor: '#056e4f',
                         borderRadius: 4,
                     },
                     {
                         label: 'Perkara Putus',
-                        data: [78, 84, 102, 81, 85, 98, 101, 94, 90, 96],
+                        data: statPutus,
                         backgroundColor: '#ff9900',
                         borderRadius: 4,
                     },
                     {
                         label: 'Sisa Perkara',
-                        data: [49, 55, 63, 58, 61, 58, 61, 59, 56, 54],
+                        data: statSisa,
                         backgroundColor: '#64748b',
                         borderRadius: 4,
                     }

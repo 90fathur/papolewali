@@ -115,6 +115,12 @@ $routes->group('admin', ['filter' => 'adminAuth'], static function ($routes) {
     $routes->post('panggilan-ghaib/update/(:num)', 'Admin\PanggilanGhaibController::update/$1');
     $routes->get('panggilan-ghaib/delete/(:num)', 'Admin\PanggilanGhaibController::delete/$1');
 
+    // Statistik Perkara Bulanan
+    $routes->get('statistik-perkara', 'Admin\StatistikController::index');
+    $routes->post('statistik-perkara/store', 'Admin\StatistikController::store');
+    $routes->post('statistik-perkara/update/(:num)', 'Admin\StatistikController::update/$1');
+    $routes->get('statistik-perkara/delete/(:num)', 'Admin\StatistikController::delete/$1');
+
     // SAKIP & Keuangan
     $routes->get('sakip', 'Admin\SakipController::index');
     $routes->post('sakip/store', 'Admin\SakipController::store');

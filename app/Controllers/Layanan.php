@@ -44,13 +44,18 @@ class Layanan extends BaseController
     {
         $this->visitorModel->logVisit('/layanan/statistik-perkara');
         $statModel = new StatistikPerkaraModel();
-        $tahun = (int)($this->request->getGet('tahun') ?: 2026);
+        $tahunList = $statModel->getAvailableYears();
+        $reqTahun  = (int) $this->request->getGet('tahun');
+        $tahun     = $reqTahun > 0 ? $reqTahun : $tahunList[0];
+        $statistik = $statModel->getByYear($tahun);
 
         $data = $this->getCommonData();
-        $data['title'] = 'Statistik Perkara Bulanan - Pengadilan Agama Polewali';
+        $data['title']      = 'Statistik Perkara Bulanan - Pengadilan Agama Polewali';
         $data['activeMenu'] = 'layanan';
-        $data['tahun'] = $tahun;
-        $data['statistik'] = $statModel->getByYear($tahun);
+        $data['tahun']      = $tahun;
+        $data['tahunList']  = $tahunList;
+        $data['statistik']  = $statistik;
+        $data['ringkasan']  = StatistikPerkaraModel::hitungRingkasan($statistik);
 
         return view('frontend/layanan/statistik_perkara', $data);
     }

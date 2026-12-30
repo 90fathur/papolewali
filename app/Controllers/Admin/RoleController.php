@@ -16,6 +16,7 @@ class RoleController extends BaseController
         'kategori'    => 'Kategori Berita Dinamis',
         'jadwal'      => 'Jadwal Persidangan',
         'ghaib'       => 'Panggilan Ghaib (Relaas)',
+        'statistik'   => 'Statistik Perkara Bulanan',
         'sakip'       => 'Dokumen SAKIP & Keuangan',
         'lhkpn'       => 'Transparansi LHKPN',
         'pegawai'     => 'Aparatur & Pimpinan',

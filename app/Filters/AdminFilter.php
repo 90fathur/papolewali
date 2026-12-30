@@ -31,6 +31,7 @@ class AdminFilter implements FilterInterface
                     'kategori' => 'kategori',
                     'jadwal-sidang' => 'jadwal',
                     'panggilan-ghaib' => 'ghaib',
+                    'statistik-perkara' => 'statistik',
                     'sakip' => 'sakip',
                     'lhkpn' => 'lhkpn',
                     'pegawai' => 'pegawai',
