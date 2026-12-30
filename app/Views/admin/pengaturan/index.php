@@ -236,17 +236,21 @@
             </div>
 
             <div class="row g-2 mb-3">
-                <div class="col-md-4">
+                <div class="col-md-3">
                     <label class="form-label">Tautan SIPP PA Polewali:</label>
                     <input type="text" name="link_sipp" class="form-control" value="<?= esc($settings['link_sipp'] ?? '') ?>">
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-3">
                     <label class="form-label">Tautan e-Court MA RI:</label>
                     <input type="text" name="link_ecourt" class="form-control" value="<?= esc($settings['link_ecourt'] ?? '') ?>">
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-3">
                     <label class="form-label">Tautan Direktori Putusan MA:</label>
                     <input type="text" name="link_putusan" class="form-control" value="<?= esc($settings['link_putusan'] ?? '') ?>">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Tautan Survei Badilag:</label>
+                    <input type="text" name="link_survei" class="form-control" value="<?= esc($settings['link_survei'] ?? 'https://survei.badilag.net/') ?>" placeholder="https://survei.badilag.net/">
                 </div>
             </div>
 

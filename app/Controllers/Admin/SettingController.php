@@ -148,6 +148,16 @@ class SettingController extends BaseController
                 }
             }
 
+            if (array_key_exists('link_survei', $postData)) {
+                $rawSurvei = trim((string) $postData['link_survei']);
+                if ($rawSurvei === '' || preg_match('/^https?:\/\//i', $rawSurvei)) {
+                    $postData['link_survei'] = $rawSurvei;
+                } else {
+                    unset($postData['link_survei']);
+                    $errors[] = 'Tautan Survei Badilag tidak valid (harus diawali http:// atau https://).';
+                }
+            }
+
             if (array_key_exists('map_lat', $postData)) {
                 $rawLat = trim((string) $postData['map_lat']);
                 if ($rawLat === '' || (is_numeric($rawLat) && (float) $rawLat >= -90 && (float) $rawLat <= 90)) {

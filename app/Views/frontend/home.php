@@ -630,8 +630,8 @@
 
                     <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center">
                         <span class="small text-muted">Bantu kami terus berbenah:</span>
-                        <a href="<?= base_url('layanan-publik/survei') ?>" class="btn btn-warning btn-sm fw-bold text-dark">
-                            <i class="bi bi-pencil-square me-1"></i> Isi Survei Kepuasan
+                        <a href="<?= esc(!empty($settings['link_survei']) ? $settings['link_survei'] : 'https://survei.badilag.net/') ?>" target="_blank" rel="noopener noreferrer" class="btn btn-warning btn-sm fw-bold text-dark">
+                            <i class="bi bi-pencil-square me-1"></i> Isi Survei Kepuasan <i class="bi bi-box-arrow-up-right ms-1 small"></i>
                         </a>
                     </div>
                 </div>

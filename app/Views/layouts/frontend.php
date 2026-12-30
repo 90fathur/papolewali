@@ -506,7 +506,7 @@
                             <li><a class="dropdown-item" href="<?= base_url('layanan-publik/ppid') ?>"><i class="bi bi-info-circle me-2 text-success"></i>Layanan Informasi & Formulir PPID</a></li>
                             <li><a class="dropdown-item" href="<?= base_url('layanan-publik/pengaduan') ?>"><i class="bi bi-exclamation-triangle me-2 text-danger"></i>Saluran Pengaduan (SIWAS MARI)</a></li>
                             <li><a class="dropdown-item" href="<?= base_url('layanan-publik/disabilitas') ?>"><i class="bi bi-person-wheelchair me-2 text-success"></i>Layanan Kelompok Rentan & Disabilitas</a></li>
-                            <li><a class="dropdown-item" href="<?= base_url('layanan-publik/survei') ?>"><i class="bi bi-star me-2 text-warning"></i>Survei Kepuasan Masyarakat (SKM/SPAK)</a></li>
+                            <li><a class="dropdown-item" href="<?= esc(!empty($settings['link_survei']) ? $settings['link_survei'] : 'https://survei.badilag.net/') ?>" target="_blank" rel="noopener noreferrer"><i class="bi bi-star me-2 text-warning"></i>Survei Kepuasan Masyarakat (SKM/SPAK) <i class="bi bi-box-arrow-up-right ms-1 small text-muted"></i></a></li>
                         </ul>
                     </li>
 

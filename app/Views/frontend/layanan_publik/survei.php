@@ -15,6 +15,17 @@
 </div>
 
 <div class="container py-5">
+    <?php $surveiUrl = !empty($settings['link_survei']) ? $settings['link_survei'] : 'https://survei.badilag.net/'; ?>
+    <div class="alert alert-success border-success shadow-sm d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4" style="border-radius: 10px;">
+        <div class="small">
+            <strong class="d-block text-success"><i class="bi bi-globe me-1"></i> Portal Survei Resmi Ditjen Badilag MA RI</strong>
+            <span class="text-muted">Pengisian survei kepuasan masyarakat resmi dapat dilakukan langsung melalui <code><?= esc($surveiUrl) ?></code>.</span>
+        </div>
+        <a href="<?= esc($surveiUrl) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm fw-bold">
+            <i class="bi bi-box-arrow-up-right me-1"></i> Isi Survei di Badilag
+        </a>
+    </div>
+
     <div class="row g-4">
         <!-- Form Pengisian Survei Interaktif -->
         <div class="col-lg-7">
