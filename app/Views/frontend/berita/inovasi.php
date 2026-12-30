@@ -25,10 +25,22 @@
                         <div class="rounded-circle p-3 bg-success bg-opacity-10 text-success d-inline-block mb-3 fs-3 text-center" style="width: 60px; height: 60px;">
                             <i class="bi <?= esc($ino['icon']) ?>"></i>
                         </div>
+                        <?php
+                            $inoUrl = trim((string) ($ino['url_aplikasi'] ?? ''));
+                            $inoIsExt = (bool) preg_match('/^https?:\/\//i', $inoUrl);
+                            $inoHref = $inoIsExt ? $inoUrl : base_url($inoUrl);
+                            $inoDesc = preg_replace(
+                                '/(https?:\/\/[^\s<]+)/i',
+                                '<a href="$1" target="_blank" rel="noopener noreferrer" class="text-success text-break">$1</a>',
+                                esc($ino['deskripsi'])
+                            );
+                        ?>
                         <h5 class="fw-bold text-success mb-1"><?= esc($ino['singkatan']) ?></h5>
                         <p class="small text-muted fw-semibold mb-2"><?= esc($ino['nama_aplikasi']) ?></p>
-                        <p class="small text-muted mb-3 flex-grow-1"><?= esc($ino['deskripsi']) ?></p>
-                        <a href="<?= base_url($ino['url_aplikasi']) ?>" class="btn btn-outline-success btn-sm w-100 fw-bold">Buka Layanan</a>
+                        <p class="small text-muted mb-3 flex-grow-1"><?= nl2br($inoDesc) ?></p>
+                        <a href="<?= esc($inoHref) ?>" <?= $inoIsExt ? 'target="_blank" rel="noopener noreferrer"' : '' ?> class="btn btn-outline-success btn-sm w-100 fw-bold">
+                            Buka Layanan <?= $inoIsExt ? '<i class="bi bi-box-arrow-up-right ms-1"></i>' : '' ?>
+                        </a>
                     </div>
                 </div>
             <?php endforeach; ?>
