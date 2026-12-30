@@ -2,12 +2,12 @@
 
 <?= $this->section('content') ?>
 
-<div class="d-flex justify-content-between align-items-center mb-3">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <div>
         <h5 class="fw-bold mb-0 text-dark" style="font-size: 13.5px;"><i class="bi bi-people text-success me-1"></i> Manajemen Aparatur & Profil Pimpinan</h5>
         <small class="text-muted" style="font-size: 11px;">Data pimpinan, hakim, kepaniteraan, dan kesekretariatan (Kriteria 3.1 SK Dirjen Badilag)</small>
     </div>
-    <div class="d-flex gap-2">
+    <div class="d-flex flex-wrap gap-2">
         <a href="<?= base_url('admin/pengaturan#struktur-organisasi') ?>" class="btn btn-outline-success btn-sm">
             <i class="bi bi-diagram-3-fill me-1"></i> Upload Bagan Struktur
         </a>

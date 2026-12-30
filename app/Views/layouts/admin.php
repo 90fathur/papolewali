@@ -46,18 +46,37 @@
         }
 
         /* Sidebar Styling (Compact / Font Kecil) */
+        html, body {
+            overflow-x: hidden;
+        }
+        body.sidebar-open {
+            overflow: hidden;
+        }
         .admin-sidebar {
             width: 230px;
-            min-height: 100vh;
+            height: 100vh;
             background-color: var(--admin-sidebar-bg);
             color: var(--admin-sidebar-text);
             position: fixed;
             top: 0;
             left: 0;
-            z-index: 1000;
-            transition: all 0.25s ease;
+            bottom: 0;
+            z-index: 1050;
+            transition: transform 0.25s ease;
             box-shadow: 2px 0 10px rgba(0,0,0,0.1);
             overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            z-index: 1040;
+            backdrop-filter: blur(1px);
+        }
+        .sidebar-backdrop.show {
+            display: block;
         }
         .admin-sidebar-brand {
             padding: 12px 14px;
@@ -138,11 +157,35 @@
             top: 0;
             right: 0;
             left: 230px;
-            z-index: 999;
+            z-index: 1020;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 8px;
             padding: 0 18px;
+            transition: left 0.25s ease;
+        }
+        .sidebar-toggle-btn {
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #0f172a;
+            border-radius: 4px;
+            padding: 3px 7px;
+            font-size: 16px;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .sidebar-toggle-btn:hover {
+            background: #f1f5f9;
+            color: var(--admin-primary);
+        }
+        .topbar-username {
+            max-width: 140px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         /* Main Content Wrapper */
@@ -151,6 +194,8 @@
             margin-top: 46px;
             padding: 16px 20px;
             min-height: calc(100vh - 46px);
+            transition: margin-left 0.25s ease;
+            min-width: 0;
         }
 
         /* Compact Cards & Tables (Font Kecil) */
@@ -245,18 +290,88 @@
             font-size: 11px !important;
             padding: 2px 6px !important;
         }
+
+        /* Smooth horizontal scroll for tables on smaller screens */
+        .table-responsive {
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Responsive Breakpoints (Tablet & Mobile) */
+        @media (max-width: 991.98px) {
+            .admin-sidebar {
+                transform: translateX(-100%);
+                width: 255px;
+                max-width: 82vw;
+                box-shadow: 4px 0 24px rgba(0, 0, 0, 0.28);
+            }
+            .admin-sidebar.show {
+                transform: translateX(0);
+            }
+            .admin-nav-link {
+                padding: 9px 14px;
+            }
+            .admin-topbar {
+                left: 0;
+                padding: 0 12px;
+            }
+            .admin-content-wrapper {
+                margin-left: 0;
+                padding: 12px;
+            }
+            .topbar-username {
+                max-width: 95px;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .admin-content-wrapper > .d-flex {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .card-header {
+                flex-wrap: wrap;
+                gap: 6px;
+                padding: 8px 12px;
+            }
+            .card-body {
+                padding: 10px 12px;
+            }
+            .table {
+                font-size: 11px;
+            }
+            .table th, .table td {
+                padding: 6px;
+                white-space: nowrap;
+            }
+            .note-toolbar {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 2px;
+            }
+            .modal-dialog {
+                margin: 0.75rem;
+            }
+        }
     </style>
 </head>
 <body>
 
+    <!-- BACKDROP SIDEBAR MOBILE -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
     <!-- SIDEBAR PANEL ADMIN (FONT KECIL & COMPACT) -->
-    <aside class="admin-sidebar">
-        <div class="admin-sidebar-brand d-flex align-items-center gap-2">
-            <img src="<?= base_url('uploads/settings/logo.png') ?>" alt="Logo PA Polewali" style="height: 32px; width: auto; object-fit: contain;">
-            <div>
-                <h6>PA POLEWALI KELAS I B</h6>
-                <small>E-Panel Administrasi SK 2026</small>
+    <aside id="adminSidebar" class="admin-sidebar">
+        <div class="admin-sidebar-brand d-flex align-items-center justify-content-between gap-2">
+            <div class="d-flex align-items-center gap-2 min-w-0">
+                <img src="<?= base_url('uploads/settings/logo.png') ?>" alt="Logo PA Polewali" style="height: 32px; width: auto; object-fit: contain; flex-shrink: 0;">
+                <div class="min-w-0">
+                    <h6>PA POLEWALI KELAS I B</h6>
+                    <small>E-Panel Administrasi SK 2026</small>
+                </div>
             </div>
+            <button type="button" id="btnCloseSidebar" class="btn btn-sm text-light border-0 p-1 d-lg-none" aria-label="Tutup menu" style="font-size: 18px; line-height: 1;">
+                <i class="bi bi-x-lg"></i>
+            </button>
         </div>
 
         <div class="sidebar-section-title">Menu Utama</div>
@@ -376,18 +491,21 @@
 
     <!-- TOPBAR ADMIN -->
     <header class="admin-topbar">
-        <div class="d-flex align-items-center gap-2">
-            <span class="badge bg-success" style="font-size: 10px;"><i class="bi bi-shield-lock-fill"></i> MFA AKTIF</span>
-            <span class="text-secondary" style="font-size: 11px;">Pengadilan Agama Polewali Kelas I B</span>
+        <div class="d-flex align-items-center gap-2 min-w-0">
+            <button type="button" id="btnToggleSidebar" class="sidebar-toggle-btn d-lg-none" aria-label="Buka menu navigasi">
+                <i class="bi bi-list"></i>
+            </button>
+            <span class="badge bg-success" style="font-size: 10px;"><i class="bi bi-shield-lock-fill"></i> <span class="d-none d-sm-inline">MFA AKTIF</span></span>
+            <span class="text-secondary d-none d-md-inline text-truncate" style="font-size: 11px;">Pengadilan Agama Polewali Kelas I B</span>
         </div>
-        <div class="d-flex align-items-center gap-3">
-            <a href="<?= base_url('/') ?>" target="_blank" class="btn btn-outline-secondary btn-xs">
-                <i class="bi bi-eye"></i> Tinjau Situs
+        <div class="d-flex align-items-center gap-2 gap-sm-3 flex-shrink-0">
+            <a href="<?= base_url('/') ?>" target="_blank" class="btn btn-outline-secondary btn-xs" title="Tinjau Situs">
+                <i class="bi bi-eye"></i> <span class="d-none d-sm-inline">Tinjau Situs</span>
             </a>
-            <div class="d-flex align-items-center gap-2" style="font-size: 11.5px;">
+            <div class="d-flex align-items-center gap-1 gap-sm-2" style="font-size: 11.5px;">
                 <i class="bi bi-person-circle fs-6 text-success"></i>
-                <span class="fw-semibold"><?= esc(session()->get('nama') ?? 'Administrator') ?></span>
-                <span class="badge bg-primary text-uppercase"><?= esc(session()->get('role') ?? 'Superadmin') ?></span>
+                <span class="fw-semibold topbar-username d-none d-sm-inline"><?= esc(session()->get('nama') ?? 'Administrator') ?></span>
+                <span class="badge bg-primary text-uppercase d-none d-md-inline"><?= esc(session()->get('role') ?? 'Superadmin') ?></span>
             </div>
             <a href="<?= base_url('admin/logout') ?>" class="text-danger" title="Keluar" style="font-size: 14px;">
                 <i class="bi bi-power"></i>
@@ -439,6 +557,42 @@
                     ['view', ['fullscreen', 'codeview', 'help']]
                 ]
             });
+            // Toggle sidebar responsive mobile/tablet
+            const sidebar = document.getElementById('adminSidebar');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            const btnToggle = document.getElementById('btnToggleSidebar');
+            const btnClose = document.getElementById('btnCloseSidebar');
+
+            function openSidebar() {
+                if (!sidebar || !backdrop) return;
+                sidebar.classList.add('show');
+                backdrop.classList.add('show');
+                document.body.classList.add('sidebar-open');
+            }
+
+            function closeSidebar() {
+                if (!sidebar || !backdrop) return;
+                sidebar.classList.remove('show');
+                backdrop.classList.remove('show');
+                document.body.classList.remove('sidebar-open');
+            }
+
+            if (btnToggle) btnToggle.addEventListener('click', openSidebar);
+            if (btnClose) btnClose.addEventListener('click', closeSidebar);
+            if (backdrop) backdrop.addEventListener('click', closeSidebar);
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') closeSidebar();
+            });
+            window.addEventListener('resize', function () {
+                if (window.innerWidth >= 992) closeSidebar();
+            });
+            if (sidebar) {
+                sidebar.querySelectorAll('.admin-nav-link').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        if (window.innerWidth < 992) closeSidebar();
+                    });
+                });
+            }
         });
     </script>
     <?= $this->renderSection('scripts') ?>
