@@ -157,4 +157,10 @@ $routes->group('admin', ['filter' => 'adminAuth'], static function ($routes) {
     // Pengaturan
     $routes->get('pengaturan', 'Admin\SettingController::index');
     $routes->post('pengaturan/update', 'Admin\SettingController::update');
+
+    // Kelola Halaman Menu Dinamis (CMS Summernote)
+    $routes->get('halaman', 'Admin\HalamanController::index');
+    $routes->get('halaman/edit/(:segment)', 'Admin\HalamanController::edit/$1');
+    $routes->post('halaman/update/(:segment)', 'Admin\HalamanController::update/$1');
+    $routes->get('halaman/reset/(:segment)', 'Admin\HalamanController::reset/$1');
 });

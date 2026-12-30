@@ -15,6 +15,13 @@
 </div>
 
 <div class="container py-5">
+    <?php
+        $_dynPageSlug = 'biaya_panjar';
+        $_dynCustomActive = (($settings["page_{$_dynPageSlug}_mode"] ?? 'default') === 'custom')
+            && trim(strip_tags((string) ($settings["page_{$_dynPageSlug}_konten"] ?? ''), '<img><iframe><table>')) !== '';
+        echo view('frontend/partials/dynamic_page_content', ['pageSlug' => $_dynPageSlug, 'settings' => $settings ?? []]);
+    ?>
+    <?php if (!$_dynCustomActive): ?>
     <div class="row g-4">
         <!-- Kalkulator Simulasi Panjar Biaya Perkara -->
         <div class="col-lg-5">
@@ -128,6 +135,7 @@
             </div>
         </div>
     </div>
+    <?php endif; ?>
 </div>
 <?= $this->endSection() ?>
 

@@ -26,6 +26,7 @@ class RoleController extends BaseController
         'survei'      => 'Survei Kepuasan (SKM/SPAK)',
         'slider'      => 'Banner Slider Digital',
         'pengaturan'  => 'Pengaturan Website',
+        'halaman'     => 'Halaman Menu Dinamis',
         'users'       => 'Manajemen Pengguna',
         'roles'       => 'Peran & Hak Akses',
     ];

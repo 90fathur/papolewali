@@ -15,6 +15,13 @@
 </div>
 
 <div class="container py-5">
+    <?php
+        $_dynPageSlug = 'ecourt';
+        $_dynCustomActive = (($settings["page_{$_dynPageSlug}_mode"] ?? 'default') === 'custom')
+            && trim(strip_tags((string) ($settings["page_{$_dynPageSlug}_konten"] ?? ''), '<img><iframe><table>')) !== '';
+        echo view('frontend/partials/dynamic_page_content', ['pageSlug' => $_dynPageSlug, 'settings' => $settings ?? []]);
+    ?>
+    <?php if (!$_dynCustomActive): ?>
     <div class="row justify-content-center">
         <div class="col-lg-10">
             <div class="card border-0 shadow-sm p-4 text-center mb-4" style="border-radius: 12px;">
@@ -26,7 +33,7 @@
                     e-Court adalah layanan bagi Pengguna Terdaftar (Advokat) dan Pengguna Lainnya (Perorangan/Badan Hukum/Pemerintah) untuk melakukan pendaftaran perkara secara elektronik, pembayaran panjar secara daring, pemanggilan pihak secara elektronik, dan persidangan secara online.
                 </p>
                 <div class="d-flex justify-content-center gap-2 mb-4">
-                    <a href="https://ecourt.mahkamahagung.go.id" target="_blank" class="btn btn-primary fw-bold px-4 py-2">
+                    <a href="<?= esc(!empty($settings['link_ecourt']) ? $settings['link_ecourt'] : 'https://ecourt.mahkamahagung.go.id') ?>" target="_blank" class="btn btn-primary fw-bold px-4 py-2">
                         <i class="bi bi-box-arrow-up-right me-1"></i> Masuk ke Portal e-Court
                     </a>
                 </div>
@@ -63,5 +70,6 @@
             </div>
         </div>
     </div>
+    <?php endif; ?>
 </div>
 <?= $this->endSection() ?>

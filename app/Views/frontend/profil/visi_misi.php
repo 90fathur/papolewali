@@ -15,6 +15,13 @@
 </div>
 
 <div class="container py-5">
+    <?php
+        $_dynPageSlug = 'visi_misi';
+        $_dynCustomActive = (($settings["page_{$_dynPageSlug}_mode"] ?? 'default') === 'custom')
+            && trim(strip_tags((string) ($settings["page_{$_dynPageSlug}_konten"] ?? ''), '<img><iframe><table>')) !== '';
+        echo view('frontend/partials/dynamic_page_content', ['pageSlug' => $_dynPageSlug, 'settings' => $settings ?? []]);
+    ?>
+    <?php if (!$_dynCustomActive): ?>
     <div class="row justify-content-center">
         <div class="col-lg-10">
             <!-- Visi Mahkamah Agung & PA Polewali -->
@@ -91,5 +98,6 @@
             </div>
         </div>
     </div>
+    <?php endif; ?>
 </div>
 <?= $this->endSection() ?>

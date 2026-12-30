@@ -469,6 +469,11 @@
                 </a>
             </li>
             <li>
+                <a href="<?= base_url('admin/halaman') ?>" class="admin-nav-link <?= ($activeAdmin ?? '') === 'halaman' ? 'active' : '' ?>">
+                    <i class="bi bi-file-earmark-richtext"></i> Halaman Menu Dinamis
+                </a>
+            </li>
+            <li>
                 <a href="<?= base_url('admin/pengaturan') ?>" class="admin-nav-link <?= ($activeAdmin ?? '') === 'pengaturan' ? 'active' : '' ?>">
                     <i class="bi bi-sliders"></i> Pengaturan Website
                 </a>

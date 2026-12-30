@@ -15,6 +15,13 @@
 </div>
 
 <div class="container py-5">
+    <?php
+        $_dynPageSlug = 'sipp';
+        $_dynCustomActive = (($settings["page_{$_dynPageSlug}_mode"] ?? 'default') === 'custom')
+            && trim(strip_tags((string) ($settings["page_{$_dynPageSlug}_konten"] ?? ''), '<img><iframe><table>')) !== '';
+        echo view('frontend/partials/dynamic_page_content', ['pageSlug' => $_dynPageSlug, 'settings' => $settings ?? []]);
+    ?>
+    <?php if (!$_dynCustomActive): ?>
     <div class="row justify-content-center">
         <div class="col-lg-10">
             <div class="card border-0 shadow-sm p-4 text-center mb-4" style="border-radius: 12px;">
@@ -44,5 +51,6 @@
             </div>
         </div>
     </div>
+    <?php endif; ?>
 </div>
 <?= $this->endSection() ?>

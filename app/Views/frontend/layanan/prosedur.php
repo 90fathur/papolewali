@@ -15,6 +15,13 @@
 </div>
 
 <div class="container py-5">
+    <?php
+        $_dynPageSlug = 'prosedur';
+        $_dynCustomActive = (($settings["page_{$_dynPageSlug}_mode"] ?? 'default') === 'custom')
+            && trim(strip_tags((string) ($settings["page_{$_dynPageSlug}_konten"] ?? ''), '<img><iframe><table>')) !== '';
+        echo view('frontend/partials/dynamic_page_content', ['pageSlug' => $_dynPageSlug, 'settings' => $settings ?? []]);
+    ?>
+    <?php if (!$_dynCustomActive): ?>
     <div class="row g-4">
         <div class="col-lg-3">
             <div class="nav flex-column nav-pills shadow-sm p-2 bg-white rounded" id="v-pills-tab" role="tablist" style="font-size: 0.85rem;">
@@ -73,5 +80,6 @@
             </div>
         </div>
     </div>
+    <?php endif; ?>
 </div>
 <?= $this->endSection() ?>

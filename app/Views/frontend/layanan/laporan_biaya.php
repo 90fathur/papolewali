@@ -15,6 +15,13 @@
 </div>
 
 <div class="container py-5">
+    <?php
+        $_dynPageSlug = 'laporan_biaya';
+        $_dynCustomActive = (($settings["page_{$_dynPageSlug}_mode"] ?? 'default') === 'custom')
+            && trim(strip_tags((string) ($settings["page_{$_dynPageSlug}_konten"] ?? ''), '<img><iframe><table>')) !== '';
+        echo view('frontend/partials/dynamic_page_content', ['pageSlug' => $_dynPageSlug, 'settings' => $settings ?? []]);
+    ?>
+    <?php if (!$_dynCustomActive): ?>
     <div class="card border-0 shadow-sm p-4 mb-4" style="border-radius: 12px;">
         <h5 class="fw-bold text-success mb-3"><i class="bi bi-cash-stack text-warning me-2"></i> Laporan Penggunaan Biaya Perkara & Pengembalian Sisa Panjar</h5>
         <p class="small text-muted">Sesuai Kriteria 2.5 dan 2.6 SK Dirjen Badilag, rincian pengelolaan biaya perkara dan pengembalian sisa panjar dilaporkan secara periodik per bulan.</p>
@@ -46,5 +53,6 @@
             </table>
         </div>
     </div>
+    <?php endif; ?>
 </div>
 <?= $this->endSection() ?>

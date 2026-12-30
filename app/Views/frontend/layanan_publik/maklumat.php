@@ -15,6 +15,13 @@
 </div>
 
 <div class="container py-5">
+    <?php
+        $_dynPageSlug = 'maklumat';
+        $_dynCustomActive = (($settings["page_{$_dynPageSlug}_mode"] ?? 'default') === 'custom')
+            && trim(strip_tags((string) ($settings["page_{$_dynPageSlug}_konten"] ?? ''), '<img><iframe><table>')) !== '';
+        echo view('frontend/partials/dynamic_page_content', ['pageSlug' => $_dynPageSlug, 'settings' => $settings ?? []]);
+    ?>
+    <?php if (!$_dynCustomActive): ?>
     <div class="row justify-content-center">
         <div class="col-lg-10">
             <!-- Piagam Maklumat Pelayanan -->
@@ -32,7 +39,7 @@
                 <div class="text-end mt-2">
                     <p class="small text-muted mb-0">Ditetapkan di Polewali</p>
                     <p class="small text-muted mb-1">Ketua Pengadilan Agama Polewali</p>
-                    <strong class="text-success"><?= esc($settings['ketua_nama'] ?? 'M. Zaenal Fanani, S.H.I., M.H.') ?></strong>
+                    <strong class="text-success"><?= esc($settings['ketua_nama'] ?? 'Akbar Ali, S.H.I.') ?></strong>
                 </div>
             </div>
 
@@ -50,5 +57,6 @@
             </div>
         </div>
     </div>
+    <?php endif; ?>
 </div>
 <?= $this->endSection() ?>

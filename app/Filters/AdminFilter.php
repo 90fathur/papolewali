@@ -41,6 +41,7 @@ class AdminFilter implements FilterInterface
                     'survei' => 'survei',
                     'slider' => 'slider',
                     'pengaturan' => 'pengaturan',
+                    'halaman' => 'halaman',
                     'users' => 'users',
                     'roles' => 'roles',
                     default => 'dashboard'
