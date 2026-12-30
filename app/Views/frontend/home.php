@@ -644,7 +644,18 @@
                         <h5 class="fw-bold text-success mb-0"><i class="bi bi-geo-alt-fill text-danger me-2"></i> Wilayah Yurisdiksi</h5>
                         <span class="badge bg-secondary">16 Kecamatan Polman</span>
                     </div>
-                    <p class="text-muted small mb-2">Peta lokasi kantor Pengadilan Agama Polewali di Jl. H. Andi Depu No. 120 dan cakupan 16 kecamatan se-Kabupaten Polewali Mandar.</p>
+                    <?php
+                        $wyTitle = $settings['site_title'] ?? 'Pengadilan Agama Polewali Kelas I B';
+                        $wyJalan = trim($settings['alamat_jalan'] ?? 'Jl. H. Andi Depu No. 120');
+                        $wyKel   = trim($settings['alamat_kelurahan'] ?? 'Takatidung');
+                        $wyKec   = trim($settings['alamat_kecamatan'] ?? 'Kecamatan Polewali');
+                        $wyKab   = trim($settings['alamat_kabupaten'] ?? 'Kabupaten Polewali Mandar');
+                        $wyKecLabel = stripos($wyKec, 'kec') === 0 ? $wyKec : 'Kec. ' . $wyKec;
+                        $wyAlamatRingkas = $wyJalan . ($wyKel !== '' ? ', Kel. ' . $wyKel : '') . ($wyKec !== '' ? ', ' . $wyKecLabel : '');
+                        $wyLat = is_numeric($settings['map_lat'] ?? null) ? (float) $settings['map_lat'] : -3.4321;
+                        $wyLng = is_numeric($settings['map_lng'] ?? null) ? (float) $settings['map_lng'] : 119.3456;
+                    ?>
+                    <p class="text-muted small mb-2">Peta lokasi kantor <?= esc($wyTitle) ?> di <?= esc($wyAlamatRingkas) ?> dan cakupan 16 kecamatan se-<?= esc($wyKab) ?>.</p>
                     <div id="jurisdictionMap" style="height: 230px; width: 100%; border-radius: 8px;" class="border"></div>
                     <div class="mt-3 text-end">
                         <a href="<?= base_url('profil/wilayah-yurisdiksi') ?>" class="btn btn-outline-success btn-sm">
@@ -713,17 +724,19 @@
         });
     }
 
-    // 2. Leaflet Map Wilayah Yurisdiksi PA Polewali
+    // 2. Leaflet Map Wilayah Yurisdiksi PA Polewali (Dinamis dari Pengaturan Admin)
     const mapEl = document.getElementById('jurisdictionMap');
     if (mapEl) {
-        // Koordinat Kantor Pengadilan Agama Polewali: -3.4321, 119.3456
-        const map = L.map('jurisdictionMap').setView([-3.4321, 119.3456], 11);
+        const wyLat = <?= json_encode($wyLat) ?>;
+        const wyLng = <?= json_encode($wyLng) ?>;
+        const wyPopup = <?= json_encode('<b>Kantor ' . esc($wyTitle) . '</b><br>' . esc($wyAlamatRingkas . ($wyKab !== '' ? ', ' . $wyKab : ''))) ?>;
+        const map = L.map('jurisdictionMap').setView([wyLat, wyLng], 11);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '&copy; OpenStreetMap contributors'
         }).addTo(map);
 
-        L.marker([-3.4321, 119.3456]).addTo(map)
-            .bindPopup('<b>Kantor Pengadilan Agama Polewali Kelas I B</b><br>Jl. H. Andi Depu No. 120, Polewali Mandar.')
+        L.marker([wyLat, wyLng]).addTo(map)
+            .bindPopup(wyPopup)
             .openPopup();
     }
 </script>

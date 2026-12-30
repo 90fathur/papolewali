@@ -148,6 +148,26 @@ class SettingController extends BaseController
                 }
             }
 
+            if (array_key_exists('map_lat', $postData)) {
+                $rawLat = trim((string) $postData['map_lat']);
+                if ($rawLat === '' || (is_numeric($rawLat) && (float) $rawLat >= -90 && (float) $rawLat <= 90)) {
+                    $postData['map_lat'] = $rawLat;
+                } else {
+                    unset($postData['map_lat']);
+                    $errors[] = 'Koordinat Latitude tidak valid (angka antara -90 sampai 90).';
+                }
+            }
+
+            if (array_key_exists('map_lng', $postData)) {
+                $rawLng = trim((string) $postData['map_lng']);
+                if ($rawLng === '' || (is_numeric($rawLng) && (float) $rawLng >= -180 && (float) $rawLng <= 180)) {
+                    $postData['map_lng'] = $rawLng;
+                } else {
+                    unset($postData['map_lng']);
+                    $errors[] = 'Koordinat Longitude tidak valid (angka antara -180 sampai 180).';
+                }
+            }
+
             $skipKeys = ['csrf_test_name', 'site_logo_file', 'ketua_foto_file', 'struktur_organisasi_file', 'hapus_struktur_organisasi'];
             $failedKeys = [];
 

@@ -208,9 +208,22 @@
                                 <i class="bi bi-info-circle text-primary"></i> Cara ambil: buka Google Maps → cari lokasi → klik <strong>Bagikan</strong> → tab <strong>Sematkan peta</strong> → salin HTML (<code>&lt;iframe ...&gt;</code>) atau URL <code>src</code>-nya. Sistem otomatis mengambil URL-nya sebelum disimpan (aman dari blokir server).
                             </div>
                         </div>
-                        <div class="mb-0">
+                        <div class="mb-2">
                             <label class="form-label mb-1">Tautan Tombol "Buka Petunjuk Arah di Google Maps":</label>
                             <input type="text" name="gmaps_link" class="form-control form-control-sm" value="<?= esc($settings['gmaps_link'] ?? 'https://maps.google.com/?q=Pengadilan+Agama+Polewali') ?>" placeholder="https://maps.app.goo.gl/... atau https://maps.google.com/?q=...">
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <label class="form-label mb-1">Koordinat Latitude (Peta Beranda):</label>
+                                <input type="text" name="map_lat" class="form-control form-control-sm" value="<?= esc($settings['map_lat'] ?? '-3.4321') ?>" placeholder="-3.4321">
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label mb-1">Koordinat Longitude (Peta Beranda):</label>
+                                <input type="text" name="map_lng" class="form-control form-control-sm" value="<?= esc($settings['map_lng'] ?? '119.3456') ?>" placeholder="119.3456">
+                            </div>
+                        </div>
+                        <div class="text-muted mt-1" style="font-size: 10px;">
+                            <i class="bi bi-pin-map text-success"></i> Alamat di atas &amp; koordinat ini otomatis memperbarui teks serta titik pin pada <strong>Beranda (Wilayah Yurisdiksi)</strong>, halaman <strong>Wilayah Yurisdiksi</strong>, <strong>Alamat &amp; Kontak</strong>, dan <strong>Footer</strong>.
                         </div>
                     </div>
                     <div class="col-md-5">

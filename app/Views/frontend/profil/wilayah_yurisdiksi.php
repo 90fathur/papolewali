@@ -59,10 +59,28 @@
             <div class="card border-0 shadow-sm p-4 sticky-top" style="top: 80px; border-radius: 12px;">
                 <h5 class="fw-bold text-dark mb-3"><i class="bi bi-map-fill text-warning me-2"></i> Peta Wilayah Geografis</h5>
                 <div id="jurisdictionDetailMap" style="height: 340px; width: 100%; border-radius: 8px;" class="border mb-3"></div>
+                <?php
+                    $wyTitle = $settings['site_title'] ?? 'Pengadilan Agama Polewali Kelas I B';
+                    $wyJalan = trim($settings['alamat_jalan'] ?? 'Jl. H. Andi Depu No. 120');
+                    $wyKel   = trim($settings['alamat_kelurahan'] ?? 'Takatidung');
+                    $wyKec   = trim($settings['alamat_kecamatan'] ?? 'Kecamatan Polewali');
+                    $wyKab   = trim($settings['alamat_kabupaten'] ?? 'Kabupaten Polewali Mandar');
+                    $wyProv  = trim($settings['alamat_provinsi'] ?? 'Sulawesi Barat');
+                    $wyKode  = trim($settings['kodepos'] ?? '91311');
+                    $wyKecLabel = stripos($wyKec, 'kec') === 0 ? $wyKec : 'Kec. ' . $wyKec;
+                    $wyAlamatLengkap = $wyJalan
+                        . ($wyKel !== '' ? ', Kel. ' . $wyKel : '')
+                        . ($wyKec !== '' ? ', ' . $wyKecLabel : '')
+                        . ($wyKab !== '' ? ', ' . $wyKab : '')
+                        . ($wyProv !== '' ? ', ' . $wyProv : '')
+                        . ($wyKode !== '' ? ' ' . $wyKode : '');
+                    $wyLat = is_numeric($settings['map_lat'] ?? null) ? (float) $settings['map_lat'] : -3.4321;
+                    $wyLng = is_numeric($settings['map_lng'] ?? null) ? (float) $settings['map_lng'] : 119.3456;
+                ?>
                 <div class="p-3 bg-light rounded border small">
                     <h6 class="fw-bold text-success mb-2"><i class="bi bi-pin-map-fill text-danger me-1"></i> Titik Kantor PA Polewali</h6>
-                    <p class="text-muted mb-1"><strong>Alamat:</strong> Jl. H. Andi Depu No. 120, Takatidung, Polewali</p>
-                    <p class="text-muted mb-0"><strong>Koordinat:</strong> -3.43210 Latitude, 119.34567 Longitude</p>
+                    <p class="text-muted mb-1"><strong>Alamat:</strong> <?= esc($wyAlamatLengkap) ?></p>
+                    <p class="text-muted mb-0"><strong>Koordinat:</strong> <?= esc((string) $wyLat) ?> Latitude, <?= esc((string) $wyLng) ?> Longitude</p>
                 </div>
             </div>
         </div>
@@ -72,14 +90,18 @@
 
 <?= $this->section('scripts') ?>
 <script>
-    const mapDetail = L.map('jurisdictionDetailMap').setView([-3.4321, 119.3456], 10);
+    const wyDetailLat = <?= json_encode($wyLat) ?>;
+    const wyDetailLng = <?= json_encode($wyLng) ?>;
+    const wyDetailPopup = <?= json_encode('<b>' . esc($wyTitle) . '</b><br>' . esc($wyJalan . ($wyKel !== '' ? ', Kel. ' . $wyKel : ''))) ?>;
+
+    const mapDetail = L.map('jurisdictionDetailMap').setView([wyDetailLat, wyDetailLng], 10);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; OpenStreetMap contributors'
     }).addTo(mapDetail);
 
     // Marker Kantor Utama
-    L.marker([-3.4321, 119.3456]).addTo(mapDetail)
-        .bindPopup('<b>Pengadilan Agama Polewali Kelas I B</b><br>Jl. H. Andi Depu No. 120')
+    L.marker([wyDetailLat, wyDetailLng]).addTo(mapDetail)
+        .bindPopup(wyDetailPopup)
         .openPopup();
 
     // Kecamatan sentral perwakilan
