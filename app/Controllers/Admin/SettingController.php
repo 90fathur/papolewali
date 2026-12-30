@@ -75,6 +75,53 @@ class SettingController extends BaseController
                 }
             }
 
+            // Handle hapus Bagan Struktur Organisasi
+            if ($this->request->getPost('hapus_struktur_organisasi') === '1') {
+                $oldStruktur = $this->settingModel->getVal('struktur_organisasi_file', '');
+                if ($oldStruktur !== '') {
+                    $safeOld = basename($oldStruktur);
+                    $oldPath = FCPATH . 'uploads/settings/' . $safeOld;
+                    if (str_starts_with($safeOld, 'struktur_') && is_file($oldPath)) {
+                        @unlink($oldPath);
+                    }
+                    $this->settingModel->setVal('struktur_organisasi_file', '');
+                }
+            }
+
+            // Handle dynamic upload Bagan Struktur Organisasi (Gambar / PDF)
+            $strukturFile = $this->request->getFile('struktur_organisasi_file');
+            if ($strukturFile && $strukturFile->getError() !== UPLOAD_ERR_NO_FILE) {
+                if ($strukturFile->isValid() && !$strukturFile->hasMoved()) {
+                    $ext = strtolower($strukturFile->getClientExtension());
+                    if (in_array($ext, ['png', 'jpg', 'jpeg', 'webp', 'pdf'], true)) {
+                        if ($strukturFile->getSizeByUnit('kb') <= 5120) {
+                            $targetDir = FCPATH . 'uploads/settings';
+                            if (!is_dir($targetDir)) {
+                                mkdir($targetDir, 0755, true);
+                            }
+                            $oldStruktur = $this->settingModel->getVal('struktur_organisasi_file', '');
+                            $newName = 'struktur_' . time() . '_' . bin2hex(random_bytes(2)) . '.' . $ext;
+                            $strukturFile->move($targetDir, $newName);
+                            $this->settingModel->setVal('struktur_organisasi_file', 'uploads/settings/' . $newName);
+
+                            if ($oldStruktur !== '') {
+                                $safeOld = basename($oldStruktur);
+                                $oldPath = $targetDir . '/' . $safeOld;
+                                if (str_starts_with($safeOld, 'struktur_') && $safeOld !== $newName && is_file($oldPath)) {
+                                    @unlink($oldPath);
+                                }
+                            }
+                        } else {
+                            $errors[] = 'Ukuran file Struktur Organisasi maksimal 5 MB.';
+                        }
+                    } else {
+                        $errors[] = 'Format file Struktur Organisasi harus PNG, JPG, JPEG, WEBP, atau PDF.';
+                    }
+                } else {
+                    $errors[] = 'Gagal mengunggah Struktur Organisasi: ' . $strukturFile->getErrorString();
+                }
+            }
+
             $postData = $this->request->getPost();
 
             // Ekstrak URL src otomatis jika admin menempelkan kode <iframe> penuh pada gmaps_embed
@@ -101,7 +148,7 @@ class SettingController extends BaseController
                 }
             }
 
-            $skipKeys = ['csrf_test_name', 'site_logo_file', 'ketua_foto_file'];
+            $skipKeys = ['csrf_test_name', 'site_logo_file', 'ketua_foto_file', 'struktur_organisasi_file', 'hapus_struktur_organisasi'];
             $failedKeys = [];
 
             foreach ($postData as $key => $val) {
@@ -128,6 +175,6 @@ class SettingController extends BaseController
                 ->with('success', 'Pengaturan lainnya tetap diperbarui.');
         }
 
-        return redirect()->to(base_url('admin/pengaturan'))->with('success', 'Pengaturan website, alamat kantor, logo, dan peta lokasi berhasil diperbarui!');
+        return redirect()->to(base_url('admin/pengaturan'))->with('success', 'Pengaturan website, alamat kantor, logo, struktur organisasi, dan peta lokasi berhasil diperbarui!');
     }
 }

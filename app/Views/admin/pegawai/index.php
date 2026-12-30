@@ -7,9 +7,14 @@
         <h5 class="fw-bold mb-0 text-dark" style="font-size: 13.5px;"><i class="bi bi-people text-success me-1"></i> Manajemen Aparatur & Profil Pimpinan</h5>
         <small class="text-muted" style="font-size: 11px;">Data pimpinan, hakim, kepaniteraan, dan kesekretariatan (Kriteria 3.1 SK Dirjen Badilag)</small>
     </div>
-    <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#modalTambahPegawai">
-        <i class="bi bi-person-plus-fill me-1"></i> Tambah Aparatur
-    </button>
+    <div class="d-flex gap-2">
+        <a href="<?= base_url('admin/pengaturan#struktur-organisasi') ?>" class="btn btn-outline-success btn-sm">
+            <i class="bi bi-diagram-3-fill me-1"></i> Upload Bagan Struktur
+        </a>
+        <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#modalTambahPegawai">
+            <i class="bi bi-person-plus-fill me-1"></i> Tambah Aparatur
+        </button>
+    </div>
 </div>
 
 <div class="card">

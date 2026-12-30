@@ -135,6 +135,66 @@
                 <textarea name="ketua_sambutan" class="form-control" rows="3" required><?= esc($settings['ketua_sambutan'] ?? '') ?></textarea>
             </div>
 
+            <!-- PENGATURAN BAGAN STRUKTUR ORGANISASI (DINAMIS) -->
+            <?php
+                $strukturPath = (string) ($settings['struktur_organisasi_file'] ?? '');
+                $strukturExists = $strukturPath !== '' && is_file(FCPATH . $strukturPath);
+                $strukturExt = $strukturExists ? strtolower(pathinfo($strukturPath, PATHINFO_EXTENSION)) : '';
+                $strukturIsPdf = $strukturExt === 'pdf';
+                $strukturUrl = $strukturExists ? base_url($strukturPath) : '';
+            ?>
+            <div id="struktur-organisasi" class="p-3 mb-3 border rounded bg-light">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="fw-bold text-dark mb-0" style="font-size: 11.5px;"><i class="bi bi-diagram-3-fill text-success me-1"></i> Bagan Struktur Organisasi (Dinamis)</h6>
+                    <a href="<?= base_url('profil/struktur-organisasi') ?>" target="_blank" class="btn btn-xs btn-outline-success">
+                        <i class="bi bi-box-arrow-up-right me-1"></i> Lihat Halaman
+                    </a>
+                </div>
+                <div class="row g-3 align-items-start">
+                    <div class="col-md-7">
+                        <div class="mb-2">
+                            <label class="form-label mb-1">Unggah Gambar / PDF Bagan Struktur Organisasi:</label>
+                            <input type="file" name="struktur_organisasi_file" id="strukturFileInput" class="form-control form-control-sm" accept="image/png, image/jpeg, image/webp, application/pdf" onchange="previewStruktur(event)">
+                            <div class="text-muted mt-1" style="font-size: 10.5px; line-height: 1.4;">
+                                <i class="bi bi-info-circle text-primary"></i> Format didukung: <code>PNG</code>, <code>JPG</code>, <code>JPEG</code>, <code>WEBP</code>, atau <code>PDF</code> (maks. <strong>5 MB</strong>). Jika diunggah, bagan ini otomatis menggantikan bagan hierarki default pada halaman <strong>Profil &rarr; Struktur Organisasi</strong>.
+                            </div>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label mb-1">Keterangan / Dasar SK (Opsional):</label>
+                            <input type="text" name="struktur_organisasi_keterangan" class="form-control form-control-sm" value="<?= esc($settings['struktur_organisasi_keterangan'] ?? '') ?>" placeholder="Contoh: Sesuai SK Ketua Pengadilan Agama Polewali Nomor ...">
+                        </div>
+                        <?php if ($strukturExists): ?>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="hapus_struktur_organisasi" value="1" id="hapusStrukturCheck">
+                                <label class="form-check-label text-danger" for="hapusStrukturCheck" style="font-size: 11px;">Hapus bagan yang diunggah (kembali ke bagan hierarki default)</label>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                    <div class="col-md-5">
+                        <label class="form-label mb-1 d-block">Pratinjau Bagan Saat Ini:</label>
+                        <div id="strukturPreviewBox" class="border rounded bg-white p-2 text-center shadow-sm d-flex align-items-center justify-content-center" style="min-height: 120px;">
+                            <?php if ($strukturExists && !$strukturIsPdf): ?>
+                                <a href="<?= esc($strukturUrl) ?>" target="_blank" title="Klik untuk membuka ukuran penuh">
+                                    <img id="strukturImgPreview" src="<?= esc($strukturUrl) ?>" alt="Bagan Struktur Organisasi" style="max-height: 150px; max-width: 100%; object-fit: contain; border-radius: 4px;">
+                                </a>
+                            <?php elseif ($strukturExists && $strukturIsPdf): ?>
+                                <div id="strukturPdfInfo" class="py-3">
+                                    <i class="bi bi-file-earmark-pdf-fill text-danger display-5 d-block mb-1"></i>
+                                    <a href="<?= esc($strukturUrl) ?>" target="_blank" class="btn btn-xs btn-outline-danger"><i class="bi bi-box-arrow-up-right me-1"></i> Buka PDF Aktif</a>
+                                </div>
+                                <img id="strukturImgPreview" src="" alt="" class="d-none" style="max-height: 150px; max-width: 100%; object-fit: contain; border-radius: 4px;">
+                            <?php else: ?>
+                                <div id="strukturEmptyInfo" class="text-muted py-3" style="font-size: 11px;">
+                                    <i class="bi bi-diagram-3 fs-3 d-block mb-1 text-secondary"></i>
+                                    Belum ada file diunggah (memakai bagan default).
+                                </div>
+                                <img id="strukturImgPreview" src="" alt="" class="d-none" style="max-height: 150px; max-width: 100%; object-fit: contain; border-radius: 4px;">
+                            <?php endif; ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- PENGATURAN PETA LOKASI GOOGLE MAPS (DINAMIS) -->
             <div class="p-3 mb-3 border rounded bg-light">
                 <h6 class="fw-bold text-dark mb-2" style="font-size: 11.5px;"><i class="bi bi-geo-alt-fill text-danger me-1"></i> Pengaturan Peta Lokasi (Google Maps Dinamis)</h6>
@@ -208,6 +268,46 @@ function previewKetuaFoto(event) {
             if (preview) {
                 preview.src = e.target.result;
             }
+        };
+        reader.readAsDataURL(file);
+    }
+}
+
+function previewStruktur(event) {
+    const file = event.target.files[0];
+    const img = document.getElementById('strukturImgPreview');
+    const emptyInfo = document.getElementById('strukturEmptyInfo');
+    const pdfInfo = document.getElementById('strukturPdfInfo');
+    const box = document.getElementById('strukturPreviewBox');
+    if (!file || !box) return;
+
+    if (file.type === 'application/pdf') {
+        if (img) img.classList.add('d-none');
+        if (emptyInfo) emptyInfo.classList.add('d-none');
+        if (pdfInfo) pdfInfo.classList.add('d-none');
+        let temp = document.getElementById('strukturTempPdf');
+        if (!temp) {
+            temp = document.createElement('div');
+            temp.id = 'strukturTempPdf';
+            temp.className = 'py-3 small text-dark';
+            box.appendChild(temp);
+        }
+        temp.innerHTML = '<i class="bi bi-file-earmark-pdf-fill text-danger display-5 d-block mb-1"></i>' +
+                         '<span class="fw-semibold"></span>';
+        temp.querySelector('span').textContent = file.name;
+        return;
+    }
+
+    const tempPdf = document.getElementById('strukturTempPdf');
+    if (tempPdf) tempPdf.remove();
+    if (emptyInfo) emptyInfo.classList.add('d-none');
+    if (pdfInfo) pdfInfo.classList.add('d-none');
+
+    if (img) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            img.src = e.target.result;
+            img.classList.remove('d-none');
         };
         reader.readAsDataURL(file);
     }
