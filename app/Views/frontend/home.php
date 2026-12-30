@@ -20,7 +20,12 @@
                                 <h2 class="display-6 fw-bold mb-3 font-serif"><?= esc($slide['title']) ?></h2>
                                 <p class="lead mb-4 opacity-90" style="font-size: 1.1rem;"><?= esc($slide['subtitle']) ?></p>
                                 <div class="d-flex flex-wrap gap-2">
-                                    <a href="<?= base_url($slide['link_url'] ?: 'layanan/jadwal-sidang') ?>" class="btn btn-warning fw-bold px-4 py-2 text-dark shadow-sm">
+                                    <?php
+                                        $slideUrl = trim((string) ($slide['link_url'] ?? ''));
+                                        $slideIsExt = (bool) preg_match('/^https?:\/\//i', $slideUrl);
+                                        $slideHref = $slideUrl === '' ? base_url('layanan/jadwal-sidang') : ($slideIsExt ? $slideUrl : base_url($slideUrl));
+                                    ?>
+                                    <a href="<?= esc($slideHref) ?>" <?= $slideIsExt ? 'target="_blank" rel="noopener noreferrer"' : '' ?> class="btn btn-warning fw-bold px-4 py-2 text-dark shadow-sm">
                                         <i class="bi bi-arrow-right-circle-fill me-1"></i> Akses Layanan
                                     </a>
                                     <a href="<?= base_url('layanan/ecourt') ?>" class="btn btn-outline-light px-4 py-2">
@@ -536,12 +541,22 @@
                                 <small class="text-muted"><?= esc($ino['nama_aplikasi']) ?></small>
                             </div>
                         </div>
+                        <?php
+                            $inoUrl = trim((string) ($ino['url_aplikasi'] ?? ''));
+                            $inoIsExt = (bool) preg_match('/^https?:\/\//i', $inoUrl);
+                            $inoHref = $inoIsExt ? $inoUrl : base_url($inoUrl);
+                            $inoDesc = preg_replace(
+                                '/(https?:\/\/[^\s<]+)/i',
+                                '<a href="$1" target="_blank" rel="noopener noreferrer" class="text-success text-break">$1</a>',
+                                esc($ino['deskripsi'])
+                            );
+                        ?>
                         <p class="small text-muted mb-3 flex-grow-1">
-                            <?= esc($ino['deskripsi']) ?>
+                            <?= nl2br($inoDesc) ?>
                         </p>
                         <div>
-                            <a href="<?= base_url($ino['url_aplikasi']) ?>" class="btn btn-outline-success btn-sm w-100 fw-semibold">
-                                Akses Inovasi <i class="bi bi-arrow-right ms-1"></i>
+                            <a href="<?= esc($inoHref) ?>" <?= $inoIsExt ? 'target="_blank" rel="noopener noreferrer"' : '' ?> class="btn btn-outline-success btn-sm w-100 fw-semibold">
+                                Akses Inovasi <i class="bi <?= $inoIsExt ? 'bi-box-arrow-up-right' : 'bi-arrow-right' ?> ms-1"></i>
                             </a>
                         </div>
                     </div>
