@@ -15,6 +15,25 @@
 </div>
 
 <div class="container py-5">
+    <?php
+    $renderSakipBtn = static function (array $d): string {
+        $raw = trim((string) ($d['file_url'] ?? ''));
+        $url = '';
+        if ($raw !== '') {
+            if (preg_match('/^https?:\/\//i', $raw)) {
+                $url = $raw;
+            } elseif (is_file(FCPATH . $raw)) {
+                $url = base_url($raw);
+            } elseif (is_file(FCPATH . 'uploads/dokumen/' . $raw)) {
+                $url = base_url('uploads/dokumen/' . $raw);
+            }
+        }
+        if ($url !== '') {
+            return '<a href="' . esc($url, 'attr') . '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-success"><i class="bi bi-download me-1"></i> Unduh PDF</a>';
+        }
+        return '<span class="badge bg-light text-muted border">Belum ada file</span>';
+    };
+    ?>
     <p class="text-muted small mb-4">Pengadilan Agama Polewali menyajikan dokumen perencanaan, perjanjian kinerja, dan laporan akuntabilitas secara berkala dan lengkap 5 tahun terakhir sesuai standar SK Dirjen Badilag Kriteria 3.6 - 3.11.</p>
 
     <div class="card border-0 shadow-sm p-4 mb-4" style="border-radius: 12px;">
@@ -38,7 +57,7 @@
                                 <tr>
                                     <td class="fw-semibold text-dark"><i class="bi bi-file-earmark-pdf text-danger me-2"></i> <?= esc($d['judul']) ?></td>
                                     <td><span class="badge bg-secondary"><?= esc($d['tahun']) ?></span></td>
-                                    <td><a href="#" class="btn btn-sm btn-outline-success" onclick="alert('Mengunduh <?= esc($d['judul']) ?>'); return false;"><i class="bi bi-download me-1"></i> Unduh PDF</a></td>
+                                    <td><?= $renderSakipBtn($d) ?></td>
                                 </tr>
                             <?php endforeach; ?>
                         </tbody>
@@ -56,7 +75,7 @@
                                 <tr>
                                     <td class="fw-semibold text-dark"><i class="bi bi-file-earmark-pdf text-danger me-2"></i> <?= esc($d['judul']) ?></td>
                                     <td><span class="badge bg-secondary"><?= esc($d['tahun']) ?></span></td>
-                                    <td><a href="#" class="btn btn-sm btn-outline-success" onclick="alert('Mengunduh <?= esc($d['judul']) ?>'); return false;"><i class="bi bi-download me-1"></i> Unduh PDF</a></td>
+                                    <td><?= $renderSakipBtn($d) ?></td>
                                 </tr>
                             <?php endforeach; ?>
                         </tbody>
@@ -74,7 +93,7 @@
                                 <tr>
                                     <td class="fw-semibold text-dark"><i class="bi bi-file-earmark-pdf text-danger me-2"></i> <?= esc($d['judul']) ?></td>
                                     <td><span class="badge bg-secondary"><?= esc($d['tahun']) ?></span></td>
-                                    <td><a href="#" class="btn btn-sm btn-outline-success" onclick="alert('Mengunduh <?= esc($d['judul']) ?>'); return false;"><i class="bi bi-download me-1"></i> Unduh PDF</a></td>
+                                    <td><?= $renderSakipBtn($d) ?></td>
                                 </tr>
                             <?php endforeach; ?>
                         </tbody>
@@ -92,7 +111,7 @@
                                 <tr>
                                     <td class="fw-semibold text-dark"><i class="bi bi-file-earmark-pdf text-danger me-2"></i> <?= esc($d['judul']) ?></td>
                                     <td><span class="badge bg-secondary"><?= esc($d['tahun']) ?></span></td>
-                                    <td><a href="#" class="btn btn-sm btn-outline-success" onclick="alert('Mengunduh <?= esc($d['judul']) ?>'); return false;"><i class="bi bi-download me-1"></i> Unduh PDF</a></td>
+                                    <td><?= $renderSakipBtn($d) ?></td>
                                 </tr>
                             <?php endforeach; ?>
                         </tbody>
@@ -110,7 +129,7 @@
                                 <tr>
                                     <td class="fw-semibold text-dark"><i class="bi bi-file-earmark-pdf text-danger me-2"></i> <?= esc($d['judul']) ?></td>
                                     <td><span class="badge bg-secondary"><?= esc($d['tahun']) ?></span></td>
-                                    <td><a href="#" class="btn btn-sm btn-outline-success" onclick="alert('Mengunduh <?= esc($d['judul']) ?>'); return false;"><i class="bi bi-download me-1"></i> Unduh PDF</a></td>
+                                    <td><?= $renderSakipBtn($d) ?></td>
                                 </tr>
                             <?php endforeach; ?>
                         </tbody>
@@ -128,7 +147,7 @@
                                 <tr>
                                     <td class="fw-semibold text-dark"><i class="bi bi-file-earmark-pdf text-danger me-2"></i> <?= esc($d['judul']) ?></td>
                                     <td><span class="badge bg-secondary"><?= esc($d['tahun']) ?></span></td>
-                                    <td><a href="#" class="btn btn-sm btn-outline-success" onclick="alert('Mengunduh <?= esc($d['judul']) ?>'); return false;"><i class="bi bi-download me-1"></i> Unduh PDF</a></td>
+                                    <td><?= $renderSakipBtn($d) ?></td>
                                 </tr>
                             <?php endforeach; ?>
                         </tbody>

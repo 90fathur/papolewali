@@ -26,11 +26,21 @@
                 </thead>
                 <tbody>
                     <?php foreach ($rup as $d): ?>
+                        <?php
+                            $raw = trim((string) ($d['file_url'] ?? ''));
+                            $docUrl = preg_match('/^https?:\/\//i', $raw)
+                                ? $raw
+                                : ($raw !== '' && is_file(FCPATH . $raw)
+                                    ? base_url($raw)
+                                    : ($raw !== '' && is_file(FCPATH . 'uploads/dokumen/' . $raw)
+                                        ? base_url('uploads/dokumen/' . $raw)
+                                        : 'https://sirup.lkpp.go.id'));
+                        ?>
                         <tr>
                             <td class="fw-bold text-dark"><?= esc($d['judul']) ?></td>
                             <td><span class="badge bg-secondary"><?= esc($d['tahun']) ?></span></td>
                             <td class="text-muted"><?= esc($d['keterangan']) ?></td>
-                            <td><a href="https://sirup.lkpp.go.id" target="_blank" class="btn btn-sm btn-outline-success"><i class="bi bi-box-arrow-up-right me-1"></i> Buka SIRUP LKPP</a></td>
+                            <td><a href="<?= esc($docUrl) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-success"><i class="bi bi-box-arrow-up-right me-1"></i> Buka Dokumen</a></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
